@@ -3,6 +3,18 @@ import Link from "next/link";
 import ReviewScoreBadge from "@/components/ui/ReviewScoreBadge";
 
 export const revalidate = 3600;
+
+// This comparison layout is a design template that is not yet wired to Sanity
+// `comparison` documents — it renders the same hardcoded head-to-head for
+// every slug. Zero generated params + dynamicParams=false makes every dynamic
+// /compare/* URL return 404 instead of serving duplicate demo content to
+// crawlers. Static routes (e.g. /compare/wellmedr-vs-ro-body) are unaffected.
+// When this template renders real Sanity content, enumerate real slugs here.
+export const dynamicParams = false;
+
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  return [];
+}
 import EvidenceBadge from "@/components/ui/EvidenceBadge";
 import SectionHeading from "@/components/ui/SectionHeading";
 import type { ReviewRating, EvidenceLevel } from "@/lib/types";

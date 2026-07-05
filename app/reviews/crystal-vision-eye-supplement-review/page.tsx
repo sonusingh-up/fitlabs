@@ -822,9 +822,9 @@ export default function CrystalVisionReview() {
               <section id="comparison" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: "1px solid #F2F8F4" }}>
                 <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "1.5rem", fontWeight: 700, color: "#1A1714", marginBottom: 8, letterSpacing: "-0.02em" }}>vs. Competitors</h2>
                 <p style={{ fontSize: 14, color: "#6B7770", marginBottom: 20 }}>
-                  Eye health supplements compared on ingredients, AREDS2 alignment, third-party testing, and price. See the{" "}
-                  <Link href="/best/eye-health" style={{ color: "#2D7A9A", textDecoration: "none" }}>best eye health supplements roundup</Link>{" "}
-                  for the full category ranking.
+                  Eye health supplements compared on ingredients, AREDS2 alignment, third-party testing, and price. See all{" "}
+                  <Link href="/category/eye-health" style={{ color: "#2D7A9A", textDecoration: "none" }}>eye health supplement reviews</Link>{" "}
+                  for the full category list.
                 </p>
                 <div className="review-table-wrap">
                   <table style={{ borderCollapse: "collapse", minWidth: 560, width: "100%" }}>
@@ -1040,7 +1040,7 @@ export default function CrystalVisionReview() {
                       style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 24px", backgroundColor: "#2D7A9A", color: "#FFFFFF", fontSize: 14, fontWeight: 700, borderRadius: 8, textDecoration: "none", fontFamily: "var(--font-hanken), sans-serif" }}>
                       Buy Crystal Vision <ExternalLink size={14} />
                     </a>
-                    <Link href="/best/eye-health"
+                    <Link href="/category/eye-health"
                       style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "12px 20px", border: "1px solid rgba(212,201,184,0.2)", color: "#586259", fontSize: 12, borderRadius: 8, textDecoration: "none", fontFamily: "var(--font-jetbrains), monospace", letterSpacing: "0.06em" }}>
                       All eye health reviews →
                     </Link>

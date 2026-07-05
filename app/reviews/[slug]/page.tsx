@@ -7,6 +7,7 @@ import StickyBuyBar from "@/components/ui/StickyBuyBar";
 import SourcesToggle from "@/components/ui/SourcesToggle";
 import { computeComposite, PILLAR_META } from "@/lib/scoring";
 import { getReviewBySlug, getAllReviewSlugs, urlFor } from "@/lib/sanity";
+import { toCategorySlug, getCategoryBySlug } from "@/lib/categories";
 import type { ReviewRating, ScoringRubric, EvidenceLevel } from "@/lib/types";
 
 export const revalidate = 3600;
@@ -89,7 +90,10 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
   const em = EVI[eviLevel];
   const fullStars = Math.round(score / 2);
   const monogram = (review.brand ?? "?").slice(0, 2).toUpperCase();
-  const categorySlug = review.category?.toLowerCase().replace(/\s+/g, "-") ?? "";
+  // Link the breadcrumb to the category page only when the category exists in
+  // the canonical taxonomy (lib/categories.ts) — /category/[slug] 404s otherwise.
+  const categorySlug = review.category ? toCategorySlug(review.category) : "";
+  const categoryHref = getCategoryBySlug(categorySlug) ? `/category/${categorySlug}` : "/reviews";
 
   // quickStats — explicit field, else derived from productSpecs / valueMetric
   const quickStats: { label: string; value: string; note?: string }[] =
@@ -191,7 +195,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
             <span className="rv-breadcrumb-sep">/</span>
             <Link href="/reviews" className="rv-breadcrumb-link">Reviews</Link>
             <span className="rv-breadcrumb-sep">/</span>
-            {review.category && <><Link href={`/category/${categorySlug}`} className="rv-breadcrumb-link">{review.category}</Link><span className="rv-breadcrumb-sep">/</span></>}
+            {review.category && <><Link href={categoryHref} className="rv-breadcrumb-link">{review.category}</Link><span className="rv-breadcrumb-sep">/</span></>}
             <span style={{ color: "#3F4B43" }}>{review.title}</span>
           </div>
         </div>

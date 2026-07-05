@@ -1,7 +1,10 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import SectionHeading from "@/components/ui/SectionHeading";
 import HubMasthead from "@/components/ui/HubMasthead";
+import { supplementCategories, toCategorySlug } from "@/lib/categories";
+import { reviews as staticReviews } from "@/lib/reviews-data";
+import { getAllReviews } from "@/lib/sanity";
 
 export const revalidate = 3600;
 
@@ -11,17 +14,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/category" },
 };
 
-const categories = [
+// Editorial cards for the categories with the deepest coverage.
+// Every slug here must exist in lib/categories.ts — the card links to
+// /category/<slug>, which only renders for the canonical taxonomy.
+const featuredCategories = [
   {
     slug: "protein-powder",
     name: "Protein Powder",
     figure: "CAT-01",
     icon: "🥛",
-    reviewCount: 18,
-    ingredientCount: 6,
     description: "The most important supplement for muscle protein synthesis. We evaluate protein yield accuracy, amino acid profiles, and label honesty.",
-    topIngredients: ["Whey Isolate", "Casein", "Pea Protein"],
-    keyConsiderations: ["Protein yield per 100g", "Amino spiking risk", "Digestive enzymes"],
+    topIngredients: ["Whey Isolate", "Casein", "Milk Protein"],
     accent: "#0F7A5A",
     bestFor: ["Muscle Gain", "Recovery", "Weight Loss"],
   },
@@ -30,11 +33,8 @@ const categories = [
     name: "Creatine",
     figure: "CAT-02",
     icon: "⚡",
-    reviewCount: 10,
-    ingredientCount: 3,
     description: "The most researched ergogenic aid available. Creatine monohydrate is the gold standard — everything else is marketing.",
     topIngredients: ["Creatine Monohydrate", "Creatine HCl", "Micronised Creatine"],
-    keyConsiderations: ["Micronisation", "Purity certificates", "Price per gram"],
     accent: "#2D6A4F",
     bestFor: ["Strength", "Power", "Muscle Gain"],
   },
@@ -43,128 +43,83 @@ const categories = [
     name: "Pre-Workout",
     figure: "CAT-03",
     icon: "🔥",
-    reviewCount: 14,
-    ingredientCount: 8,
     description: "The most abused category in sports nutrition. We only score pre-workouts with full label disclosure and clinically effective doses.",
     topIngredients: ["Citrulline", "Beta-Alanine", "Caffeine", "Alpha-GPC"],
-    keyConsiderations: ["Proprietary blends", "Stimulant load", "Dose transparency"],
     accent: "#D4A96A",
     bestFor: ["Energy", "Focus", "Endurance"],
   },
   {
-    slug: "mass-gainer",
-    name: "Mass Gainer",
+    slug: "organ-supplements",
+    name: "Organ Supplements",
     figure: "CAT-04",
-    icon: "📈",
-    reviewCount: 7,
-    ingredientCount: 4,
-    description: "High-calorie supplements for hardgainers. We check calorie sources — quality carbs vs cheap sugars — and protein-per-rupee ratios.",
-    topIngredients: ["Whey Protein", "Complex Carbs", "Creatine", "MCT Oil"],
-    keyConsiderations: ["Sugar content", "Protein quality", "Calorie density"],
-    accent: "#0F7A5A",
-    bestFor: ["Bulking", "Hardgainers", "Weight Gain"],
+    icon: "🥩",
+    description: "Freeze-dried liver, heart, and multi-organ complexes. We rank on sourcing country, processing temperature, and testing documentation — the variables that actually separate brands.",
+    topIngredients: ["Beef Liver", "Heart", "Kidney"],
+    accent: "#8B4513",
+    bestFor: ["Micronutrients", "Carnivore Diet"],
   },
   {
-    slug: "fat-burner",
-    name: "Fat Burner",
+    slug: "sleep-supplement",
+    name: "Sleep Supplements",
     figure: "CAT-05",
-    icon: "🔆",
-    reviewCount: 9,
-    ingredientCount: 5,
-    description: "The most hyped, least effective category. We apply strict criteria — only evidence-backed thermogenics at meaningful doses score above 7.",
-    topIngredients: ["Caffeine", "L-Carnitine", "Green Tea Extract", "Capsaicin"],
-    keyConsiderations: ["Evidence quality", "Stimulant safety", "Dose accuracy"],
-    accent: "#B07D2A",
-    bestFor: ["Weight Loss", "Metabolism Support"],
-  },
-  {
-    slug: "amino-acids",
-    name: "Amino Acids & BCAAs",
-    figure: "CAT-06",
-    icon: "🧬",
-    reviewCount: 11,
-    ingredientCount: 5,
-    description: "BCAAs are largely redundant with adequate protein intake. Essential aminos (EAAs) have better evidence. We separate the hype from the useful.",
-    topIngredients: ["EAAs", "Leucine", "Glutamine", "BCAAs 2:1:1"],
-    keyConsiderations: ["EAA vs BCAA", "Leucine content", "Use case (fasted training)"],
-    accent: "#7EB8D4",
-    bestFor: ["Recovery", "Fasted Training", "Vegan Athletes"],
-  },
-  {
-    slug: "vitamins-minerals",
-    name: "Vitamins & Minerals",
-    figure: "CAT-07",
-    icon: "🌿",
-    reviewCount: 13,
-    ingredientCount: 7,
-    description: "Deficiency correction, not performance enhancement. We prioritise bioavailable forms — methylfolate over folic acid, D3 over D2.",
-    topIngredients: ["Vitamin D3", "Magnesium Glycinate", "Zinc", "Omega-3"],
-    keyConsiderations: ["Form bioavailability", "Dosing accuracy", "Fillers & excipients"],
-    accent: "#2D6A4F",
-    bestFor: ["General Health", "Deficiency", "Immunity"],
-  },
-  {
-    slug: "adaptogens",
-    name: "Adaptogens",
-    figure: "CAT-08",
-    icon: "🌱",
-    reviewCount: 8,
-    ingredientCount: 4,
-    description: "Ashwagandha, Rhodiola, and Lion's Mane have the strongest human evidence. We check extract standardisation — the single biggest quality variable.",
-    topIngredients: ["KSM-66 Ashwagandha", "Rhodiola Rosea", "Lion's Mane", "Sensoril"],
-    keyConsiderations: ["Extract standardisation", "Withanolide content", "Dose"],
-    accent: "#7EB8D4",
-    bestFor: ["Stress", "Recovery", "Cognitive Function"],
-  },
-  {
-    slug: "omega-fish-oil",
-    name: "Omega-3 / Fish Oil",
-    figure: "CAT-09",
-    icon: "🐟",
-    reviewCount: 6,
-    ingredientCount: 2,
-    description: "One of the most evidence-backed supplements for cardiovascular and joint health. EPA+DHA content and oxidation testing are what matter.",
-    topIngredients: ["EPA", "DHA", "Algae Omega-3"],
-    keyConsiderations: ["EPA+DHA concentration", "Oxidation (TOTOX score)", "Molecular form"],
-    accent: "#3A7D9B",
-    bestFor: ["Heart Health", "Joint Health", "Inflammation"],
+    icon: "🌙",
+    description: "Sleep is the most powerful recovery tool available. We review supplements that genuinely support sleep architecture rather than just causing sedation.",
+    topIngredients: ["Magnesium Glycinate", "L-Theanine", "Melatonin"],
+    accent: "#6B4E9B",
+    bestFor: ["Recovery", "Sleep Quality"],
   },
   {
     slug: "gut-health",
     name: "Gut Health",
-    figure: "CAT-11",
+    figure: "CAT-06",
     icon: "🫁",
-    reviewCount: 1,
-    ingredientCount: 3,
     description: "Digestive enzymes, postbiotics, and herb-based gut supplements. We evaluate ingredient doses against clinical evidence and flag proprietary blends that hide key amounts.",
     topIngredients: ["Bromelain", "Ginger Extract", "Peppermint Leaf"],
-    keyConsiderations: ["Proprietary blend transparency", "Dose vs clinical trials", "Third-party certification"],
     accent: "#0F7A5A",
-    bestFor: ["Bloating", "Digestive Comfort", "IBS Support"],
+    bestFor: ["Bloating", "Digestive Comfort"],
   },
   {
-    slug: "sleep-recovery",
-    name: "Sleep & Recovery",
-    figure: "CAT-10",
-    icon: "🌙",
-    reviewCount: 7,
-    ingredientCount: 5,
-    description: "Sleep is the most powerful recovery tool available. We review supplements that genuinely support sleep architecture rather than just causing sedation.",
-    topIngredients: ["Magnesium Glycinate", "Ashwagandha", "L-Theanine", "Melatonin"],
-    keyConsiderations: ["Melatonin dose (0.5–1mg)", "Dependency risk", "Mechanism evidence"],
-    accent: "#6B4E9B",
-    bestFor: ["Recovery", "Sleep Quality", "Cortisol Management"],
+    slug: "fat-burner",
+    name: "Fat Burners",
+    figure: "CAT-07",
+    icon: "🔆",
+    description: "The most hyped, least effective category. We apply strict criteria — only evidence-backed thermogenics at meaningful doses score above 7.",
+    topIngredients: ["Caffeine", "L-Carnitine", "Green Tea Extract"],
+    accent: "#B07D2A",
+    bestFor: ["Weight Loss", "Metabolism Support"],
   },
 ];
 
-const stats = [
-  { label: "Categories", value: categories.length.toString() },
-  { label: "Total Reviews", value: `${categories.reduce((a, b) => a + b.reviewCount, 0)}+` },
-  { label: "Ingredients Profiled", value: `${categories.reduce((a, b) => a + b.ingredientCount, 0) * 3}+` },
-  { label: "Updated", value: "May 2026" },
-];
+async function getReviewCounts(): Promise<Map<string, number>> {
+  const counts = new Map<string, number>();
+  const bump = (slug: string) => counts.set(slug, (counts.get(slug) ?? 0) + 1);
 
-export default function CategoryHubPage() {
+  const seen = new Set<string>();
+  for (const r of staticReviews) {
+    seen.add(r.slug);
+    bump(toCategorySlug(r.category));
+  }
+  const sanityReviews = await getAllReviews();
+  for (const r of sanityReviews as { slug?: string; category?: string }[]) {
+    if (r.slug && !seen.has(r.slug)) bump(toCategorySlug(r.category ?? ""));
+  }
+  return counts;
+}
+
+export default async function CategoryHubPage() {
+  const counts = await getReviewCounts();
+  const totalReviews = [...counts.values()].reduce((a, b) => a + b, 0);
+  const moreCategories = supplementCategories.filter(
+    (c) => !featuredCategories.some((f) => f.slug === c.slug)
+  );
+
+  const stats = [
+    { label: "Categories", value: supplementCategories.length.toString() },
+    { label: "Total Reviews", value: totalReviews.toString() },
+    { label: "3rd-Party Verified", value: staticReviews.filter((r) => r.thirdParty).length.toString() },
+    { label: "Updated", value: "July 2026" },
+  ];
+
   return (
     <div style={{ backgroundColor: "#FFFFFF" }}>
 
@@ -179,7 +134,7 @@ export default function CategoryHubPage() {
 
       {/* Hero */}
       <HubMasthead
-        eyebrow={`Category Index · ${categories.length} Categories`}
+        eyebrow={`Category Index · ${supplementCategories.length} Categories`}
         kicker="Independently Reviewed"
         title="Browse by"
         titleAccent="Category"
@@ -191,58 +146,84 @@ export default function CategoryHubPage() {
 
         {/* Category grid */}
         <section>
-          <SectionHeading label="All Categories" figure="§ 01" title="Supplement" titleItalic="categories" size="sm" />
+          <SectionHeading label="Main Categories" figure="§ 01" title="Supplement" titleItalic="categories" size="sm" />
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 16 }}>
-            {categories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                style={{ display: "flex", flexDirection: "column", border: "1px solid #e4e8e5", borderRadius: 14, overflow: "hidden", textDecoration: "none", backgroundColor: "#FFFFFF", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
-                className="hub-card"
-              >
-                {/* Accent bar */}
-                <div style={{ height: 3, backgroundColor: cat.accent }} />
+            {featuredCategories.map((cat) => {
+              const count = counts.get(cat.slug) ?? 0;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  style={{ display: "flex", flexDirection: "column", border: "1px solid #e4e8e5", borderRadius: 14, overflow: "hidden", textDecoration: "none", backgroundColor: "#FFFFFF", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
+                  className="hub-card"
+                >
+                  {/* Accent bar */}
+                  <div style={{ height: 3, backgroundColor: cat.accent }} />
 
-                <div style={{ padding: "18px 20px 20px", flex: 1, display: "flex", flexDirection: "column", gap: 12 }}>
-                  {/* Header */}
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <span style={{ fontSize: "1.5rem" }}>{cat.icon}</span>
-                      <div>
-                        <p style={{ fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.12em", fontSize: 9, color: "#6b7770", textTransform: "uppercase", margin: 0, marginBottom: 3 }}>{cat.figure}</p>
-                        <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "1.05rem", fontWeight: 700, color: "#17211c", margin: 0, letterSpacing: "-0.01em" }}>{cat.name}</h2>
+                  <div style={{ padding: "18px 20px 20px", flex: 1, display: "flex", flexDirection: "column", gap: 12 }}>
+                    {/* Header */}
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                        <span style={{ fontSize: "1.5rem" }}>{cat.icon}</span>
+                        <div>
+                          <p style={{ fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.12em", fontSize: 9, color: "#6b7770", textTransform: "uppercase", margin: 0, marginBottom: 3 }}>{cat.figure}</p>
+                          <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "1.05rem", fontWeight: 700, color: "#17211c", margin: 0, letterSpacing: "-0.01em" }}>{cat.name}</h2>
+                        </div>
+                      </div>
+                      <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.12em", fontSize: 9, color: "#6b7770", padding: "4px 10px", border: "1px solid #e4e8e5", borderRadius: 4, backgroundColor: "#f6f8f6", flexShrink: 0 }}>
+                        {count} {count === 1 ? "review" : "reviews"}
+                      </span>
+                    </div>
+
+                    {/* Description */}
+                    <p style={{ fontSize: 13, color: "#586259", lineHeight: 1.65, margin: 0 }}>{cat.description}</p>
+
+                    {/* Key ingredients */}
+                    <div>
+                      <p style={{ fontSize: 9, color: "#6b7770", fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 6 }}>Key Ingredients</p>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                        {cat.topIngredients.slice(0, 3).map((ing) => (
+                          <span key={ing} style={{ padding: "3px 8px", backgroundColor: "#f6f8f6", border: "1px solid #e4e8e5", borderRadius: 4, fontSize: 10, color: "#586259", fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.06em" }}>{ing}</span>
+                        ))}
                       </div>
                     </div>
-                    <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.12em", fontSize: 9, color: "#6b7770", padding: "4px 10px", border: "1px solid #e4e8e5", borderRadius: 4, backgroundColor: "#f6f8f6", flexShrink: 0 }}>
-                      {cat.reviewCount} reviews
-                    </span>
-                  </div>
 
-                  {/* Description */}
-                  <p style={{ fontSize: 13, color: "#586259", lineHeight: 1.65, margin: 0 }}>{cat.description}</p>
-
-                  {/* Key ingredients */}
-                  <div>
-                    <p style={{ fontSize: 9, color: "#6b7770", fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 6 }}>Key Ingredients</p>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-                      {cat.topIngredients.slice(0, 3).map((ing) => (
-                        <span key={ing} style={{ padding: "3px 8px", backgroundColor: "#f6f8f6", border: "1px solid #e4e8e5", borderRadius: 4, fontSize: 10, color: "#586259", fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.06em" }}>{ing}</span>
-                      ))}
+                    {/* Best for & CTA */}
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #eef1ef", paddingTop: 10, marginTop: "auto" }}>
+                      <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
+                        {cat.bestFor.slice(0, 2).map((tag) => (
+                          <span key={tag} style={{ padding: "2px 7px", borderRadius: 4, fontSize: 9, color: cat.accent, fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.07em", backgroundColor: `${cat.accent}0F`, border: `1px solid ${cat.accent}28` }}>{tag}</span>
+                        ))}
+                      </div>
+                      <span style={{ fontSize: 12, color: "#0f7a5a", fontWeight: 600, fontFamily: "var(--font-hanken), sans-serif", flexShrink: 0 }}>Browse →</span>
                     </div>
                   </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
 
-                  {/* Best for & CTA */}
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #eef1ef", paddingTop: 10, marginTop: "auto" }}>
-                    <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
-                      {cat.bestFor.slice(0, 2).map((tag) => (
-                        <span key={tag} style={{ padding: "2px 7px", borderRadius: 4, fontSize: 9, color: cat.accent, fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.07em", backgroundColor: `${cat.accent}0F`, border: `1px solid ${cat.accent}28` }}>{tag}</span>
-                      ))}
-                    </div>
-                    <span style={{ fontSize: 12, color: "#0f7a5a", fontWeight: 600, fontFamily: "var(--font-hanken), sans-serif", flexShrink: 0 }}>Browse →</span>
-                  </div>
-                </div>
-              </Link>
-            ))}
+        {/* More categories */}
+        <section style={{ marginTop: 56 }}>
+          <SectionHeading label="More Categories" figure="§ 02" title="Specialised" titleItalic="categories" size="sm" />
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 12 }}>
+            {moreCategories.map((cat) => {
+              const count = counts.get(cat.slug) ?? 0;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  className="hub-row-link"
+                  style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "14px 18px", border: "1px solid #e4e8e5", borderRadius: 10, textDecoration: "none", backgroundColor: "#FFFFFF" }}
+                >
+                  <span style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "0.98rem", fontWeight: 700, color: "#17211c" }}>{cat.name}</span>
+                  <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontWeight: 600, letterSpacing: "0.1em", fontSize: 9, color: "#6b7770", padding: "3px 9px", border: "1px solid #e4e8e5", borderRadius: 4, backgroundColor: "#f6f8f6", flexShrink: 0 }}>
+                    {count} {count === 1 ? "review" : "reviews"}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
