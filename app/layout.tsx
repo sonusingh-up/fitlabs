@@ -192,9 +192,10 @@ export default function RootLayout({
         />
         {/* RSS Feed discovery */}
         <link rel="alternate" type="application/rss+xml" title="Fitlabreviews — Latest Reviews" href="/feed.xml" />
-        {/* Scroll-reveal fallback: content must never stay hidden without JS */}
+        {/* Scroll-reveal fallback: content must never stay hidden without JS
+            (Framer Motion SSRs its reveal blocks at opacity:0) */}
         <noscript>
-          <style>{`.animate-fade-up{opacity:1 !important;transform:none !important}`}</style>
+          <style>{`.animate-fade-up,.js-reveal{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
         {/* Google Consent Mode v2 — default to denied until user accepts */}
         <Script id="consent-mode-default" strategy="beforeInteractive">
