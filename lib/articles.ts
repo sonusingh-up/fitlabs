@@ -218,6 +218,34 @@ export const allArticles: ArticleEntry[] = [
     image: "/illustrations/fallback-reviews.png",
     date: "2026-06-21",
   },
+  // ── Sanity-published blog articles (rendered via /blog/[slug]) ──
+  {
+    slug: "magnesium-glycinate-for-sleep", type: "blog",
+    href: "/blog/magnesium-glycinate-for-sleep",
+    title: "Magnesium Glycinate for Sleep: What Works",
+    category: "SUPPLEMENTS", tags: ["Sleep & Recovery", "Nutrition"],
+    mins: 8, evidence: "Moderate evidence",
+    image: "/illustrations/card-magnesium.png",
+    date: "2026-07-05", featured: true,
+  },
+  {
+    slug: "berberine-natures-ozempic-truth", type: "blog",
+    href: "/blog/berberine-natures-ozempic-truth",
+    title: "Berberine: The Truth About Nature's Ozempic",
+    category: "PHARMACOLOGY", tags: ["Nutrition", "Reviews"],
+    mins: 9, evidence: "Moderate evidence",
+    image: "/illustrations/fallback-pharma.png",
+    date: "2026-07-05", featured: true,
+  },
+  {
+    slug: "zone-2-cardio-longevity", type: "blog",
+    href: "/blog/zone-2-cardio-longevity",
+    title: "Zone 2 Cardio: The Longevity Sweet Spot",
+    category: "TRAINING", tags: ["Fitness"],
+    mins: 9, evidence: "Strong evidence",
+    image: "/illustrations/fallback-fitness.png",
+    date: "2026-07-05", featured: true,
+  },
 ];
 
 const FALLBACK_IMAGES: Record<string, string> = {
