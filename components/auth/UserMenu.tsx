@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { User, LogOut, ChevronDown } from "lucide-react";
-import { createClient } from "@/lib/supabase-browser";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase-browser";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
 
 export default function UserMenu() {
@@ -15,6 +15,12 @@ export default function UserMenu() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Without Supabase config, degrade to the signed-out "Sign in" link —
+    // a throw here would blank every page on the site.
+    if (!isSupabaseConfigured) {
+      setLoading(false);
+      return;
+    }
     const supabase = createClient();
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user);

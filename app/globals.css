@@ -2006,6 +2006,11 @@ section[id]:not(.rv-section), details[id] { scroll-margin-top: 84px; }
    ══════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 767px) {
+  /* Tighten vertical rhythm between sections on mobile.
+     !important beats the inline padding on each .hp-sec wrapper. */
+  .hp-sec { padding-top: 52px !important; padding-bottom: 56px !important; }
+  .hp-sec-flush { padding-top: 0 !important; }
+
   /* Hero: single-column; trending becomes a horizontal snap strip below */
   .hp-hero-grid {
     grid-template-columns: 1fr !important;
