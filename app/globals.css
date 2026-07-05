@@ -2011,32 +2011,15 @@ section[id]:not(.rv-section), details[id] { scroll-margin-top: 84px; }
   .hp-sec { padding-top: 52px !important; padding-bottom: 56px !important; }
   .hp-sec-flush { padding-top: 0 !important; }
 
-  /* Hero: single-column; trending becomes a horizontal snap strip below */
+  /* Split hero: stack copy above the visual, shorten the image */
   .hp-hero-grid {
     grid-template-columns: 1fr !important;
     padding-top: 32px !important;
-    padding-bottom: 40px !important;
-    gap: 40px !important;
+    padding-bottom: 44px !important;
+    gap: 32px !important;
   }
-  .hp-trending-list {
-    display: flex !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    gap: 12px !important;
-    padding-bottom: 8px;
-  }
-  .hp-trending-list::-webkit-scrollbar { display: none; }
-  .hp-trending-item {
-    flex: 0 0 270px;
-    scroll-snap-align: start;
-    border: 1px solid #E4E8E5 !important;
-    border-radius: 14px;
-    padding: 12px !important;
-    margin-bottom: 0 !important;
-    background: #FFFFFF;
-  }
+  .hp-hero-copy { max-width: 100% !important; }
+  .hp-hero-image { aspect-ratio: 4 / 3 !important; border-radius: 20px !important; }
 
   /* Stats strip: 2×2 grid */
   .hp-stats-strip { grid-template-columns: repeat(2, 1fr) !important; }
