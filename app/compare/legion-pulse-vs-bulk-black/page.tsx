@@ -815,9 +815,9 @@ export default function LegionPulseVsBulkBlackPage() {
                   style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 18px", backgroundColor: "#0F7A5A", color: "#FFFFFF", fontSize: 12, fontWeight: 700, borderRadius: 8, textDecoration: "none", fontFamily: "var(--font-hanken), sans-serif" }}>
                   Full BULK Black Review →
                 </Link>
-                <Link href="/best/pre-workout"
+                <Link href="/category/pre-workout"
                   style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "10px 16px", border: "1px solid rgba(212,201,184,0.2)", color: "#586259", fontSize: 12, borderRadius: 8, fontFamily: "var(--font-jetbrains), monospace", textDecoration: "none", letterSpacing: "0.06em" }}>
-                  All pre-workout rankings →
+                  All pre-workout reviews →
                 </Link>
               </div>
             </div>

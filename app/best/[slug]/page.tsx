@@ -4,6 +4,18 @@ import SourcesToggle from "@/components/ui/SourcesToggle";
 
 export const revalidate = 3600;
 
+// This roundup layout is a design template that is not yet wired to Sanity
+// `bestList` documents — it renders the same demo products for every slug.
+// Zero generated params + dynamicParams=false makes every dynamic /best/*
+// URL return 404 instead of serving that duplicate demo content to crawlers.
+// Static routes (e.g. /best/beef-organ-supplements) are unaffected.
+// When this template renders real Sanity content, switch to getAllBestSlugs().
+export const dynamicParams = false;
+
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  return [];
+}
+
 // ── helpers (match Roundup Template exactly) ────────────────────────────────
 const scoreHex = (n: number) => (n >= 8 ? "#059669" : n >= 6 ? "#0E8784" : n >= 5 ? "#D97706" : "#EF4444");
 const EVI = { strong: { icon: "●●●", label: "Evidence Based", color: "#059669", bg: "rgba(5,150,105,0.08)" } };

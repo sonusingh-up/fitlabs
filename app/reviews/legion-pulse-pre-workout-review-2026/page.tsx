@@ -790,8 +790,8 @@ export default function LegionPulseReview() {
               <section id="comparison" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: "1px solid #F2F8F4" }}>
                 <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "1.5rem", fontWeight: 700, color: "#1A1714", marginBottom: 8, letterSpacing: "-0.02em" }}>vs. Competitors</h2>
                 <p style={{ fontSize: 14, color: "#6B7770", marginBottom: 20 }}>
-                  Pre-workouts with full label disclosure only. Prices verified May 2026. See our{" "}
-                  <Link href="/best/pre-workout" style={{ color: "#D4A96A", textDecoration: "none" }}>best pre-workout roundup</Link>{" "}
+                  Pre-workouts with full label disclosure only. Prices verified May 2026. See all our{" "}
+                  <Link href="/category/pre-workout" style={{ color: "#D4A96A", textDecoration: "none" }}>pre-workout reviews</Link>{" "}
                   for the full category ranking.
                 </p>
                 <div className="review-table-wrap">
@@ -1029,7 +1029,7 @@ export default function LegionPulseReview() {
                     at $2.00/serving a rational trade. Users for whom artificial ingredients or the
                     theanine dose are meaningful purchase criteria: Pulse is the better product. Pair
                     either with a standalone{" "}
-                    <Link href="/best/creatine" style={{ color: "#D4A96A", textDecoration: "none" }}>creatine monohydrate</Link>{" "}
+                    <Link href="/category/creatine" style={{ color: "#D4A96A", textDecoration: "none" }}>creatine monohydrate</Link>{" "}
                     to complete the stack.
                   </p>
                   <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -1037,7 +1037,7 @@ export default function LegionPulseReview() {
                       style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 24px", backgroundColor: "#D4A96A", color: "#1A1714", fontSize: 14, fontWeight: 700, borderRadius: 8, textDecoration: "none", fontFamily: "var(--font-hanken), sans-serif" }}>
                       Buy Legion Pulse on Amazon <ExternalLink size={14} />
                     </a>
-                    <Link href="/best/pre-workout"
+                    <Link href="/category/pre-workout"
                       style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "12px 20px", border: "1px solid rgba(212,201,184,0.2)", color: "#586259", fontSize: 12, borderRadius: 8, textDecoration: "none", fontFamily: "var(--font-jetbrains), monospace", letterSpacing: "0.06em" }}>
                       All pre-workout reviews →
                     </Link>

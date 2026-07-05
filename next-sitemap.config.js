@@ -11,6 +11,15 @@ const SITE_URL = process.env.SITE_URL || "https://fitlabreviews.com";
 
 const HIGH_PRIORITY_PATHS = ["/", "/reviews", "/blog", "/research", "/goals", "/category", "/brands", "/ingredients", "/best", "/methodology", "/authors"];
 
+// Keep in sync with lib/categories.ts (canonical taxonomy for /category/[slug]).
+const CATEGORY_SLUGS = [
+  "protein-powder", "creatine", "pre-workout", "organ-supplements",
+  "sleep-supplement", "gut-health", "fat-burner", "digestive-enzymes",
+  "probiotic-synbiotic", "pediatric-probiotic", "oral-probiotic",
+  "multivitamin", "nootropic-energy-supplement", "wellness", "eye-health",
+  "hearing-support", "joint-support", "prostate-health", "other",
+];
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
   siteUrl: SITE_URL,
@@ -32,13 +41,23 @@ module.exports = {
     // These are [slug] dynamic routes: next-sitemap does not reliably
     // auto-discover App Router dynamic routes, so every Sanity-backed
     // [slug] type must be enumerated here or it will be absent from the sitemap.
-    const [reviews, ingredients, brands, goals, blogs] = await Promise.all([
+    const [reviews, ingredients, brands, goals, blogs, research] = await Promise.all([
       sanity.fetch(`*[_type == "review" && defined(slug.current)]{ "slug": slug.current, _updatedAt, updatedAt, publishedAt }`),
       sanity.fetch(`*[_type == "ingredient" && defined(slug.current)]{ "slug": slug.current, _updatedAt, _createdAt }`),
       sanity.fetch(`*[_type == "brand" && defined(slug.current)]{ "slug": slug.current, _updatedAt, _createdAt }`),
       sanity.fetch(`*[_type == "goal" && defined(slug.current)]{ "slug": slug.current, _updatedAt, updatedAt, publishedAt }`),
       sanity.fetch(`*[_type == "blog" && defined(slug.current)]{ "slug": slug.current, _updatedAt, updatedAt, publishedAt }`),
+      sanity.fetch(`*[_type == "research" && defined(slug.current)]{ "slug": slug.current, _updatedAt, updatedAt, publishedAt }`),
     ]);
+
+    // Category listing pages — statically generated from lib/categories.ts
+    for (const slug of CATEGORY_SLUGS) {
+      paths.push({
+        loc: `/category/${slug}`,
+        changefreq: "weekly",
+        priority: 0.7,
+      });
+    }
 
     for (const r of reviews) {
       paths.push({
@@ -82,6 +101,15 @@ module.exports = {
         changefreq: "monthly",
         priority: 0.7,
         lastmod: bl._updatedAt || bl.updatedAt || bl.publishedAt,
+      });
+    }
+
+    for (const re of research) {
+      paths.push({
+        loc: `/research/${re.slug}`,
+        changefreq: "monthly",
+        priority: 0.7,
+        lastmod: re._updatedAt || re.updatedAt || re.publishedAt,
       });
     }
 

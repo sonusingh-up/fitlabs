@@ -55,7 +55,7 @@ export async function getAllReviews() {
   return sanityClient.fetch(
     `*[_type == "review"] | order(publishedAt desc){
       title, "slug": slug.current, brand, category, editorialScore,
-      verdict, heroImage, publishedAt, tags, priceRange
+      verdict, heroImage, publishedAt, _createdAt, tags, priceRange
     }`
   );
 }
