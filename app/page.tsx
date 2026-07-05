@@ -31,6 +31,16 @@ const fmtDate = (iso: string) =>
 
 const scoreColor = (r: number) => (r >= 9 ? "#1A6B3A" : r >= 7 ? "#0F7A5A" : "#8A4020");
 
+// Clean, Healthline-style section label — a quiet uppercase kicker, no
+// monospace "Sec. 0X —" numbering, so headings do the talking.
+function Eyebrow({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
+  return (
+    <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, letterSpacing: ".13em", textTransform: "uppercase", color: tone === "dark" ? "#4A9A78" : "#0F7A5A", marginBottom: tone === "dark" ? 18 : 12 }}>
+      {children}
+    </div>
+  );
+}
+
 // "From the lab" — research briefs enriched with registry images + real dates
 const latestResearch = researchBriefs.slice(0, 3).map((brief) => {
   const entry = allArticles.find((a) => a.slug === brief.slug);
@@ -182,19 +192,14 @@ export default async function HomePage() {
                 sizes="(max-width: 768px) 100vw, 55vw"
                 priority
               />
-              <span style={{ position: "absolute", top: 16, left: 16, background: "#0A4F3B", color: "#DFF3E9", fontFamily: "var(--font-jetbrains), monospace", fontSize: 11, letterSpacing: ".08em", padding: "6px 11px", borderRadius: 7, zIndex: 1 }}>
-                FIG. 01 — EDITORIAL
-              </span>
-              {/* Depth gradient so the badge and image edge read cleanly */}
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(13,24,16,0.08) 0%, rgba(13,24,16,0) 30%)", pointerEvents: "none" }} />
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "22px 0 12px" }}>
-              <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 12, letterSpacing: ".1em", textTransform: "uppercase", color: "#0F7A5A", fontWeight: 500 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "22px 0 12px" }}>
+              <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: "#0F7A5A" }}>
                 Longevity &amp; Sleep
               </span>
-              <span style={{ height: 14, width: 1, background: "#CFD6D1" }} />
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#0A4F3B", background: "#E7F2EC", padding: "3px 9px", borderRadius: 6 }}>
+              <span style={{ height: 13, width: 1, background: "#CFD6D1" }} />
+              <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".04em", color: "#0A4F3B", background: "#E7F2EC", padding: "3px 9px", borderRadius: 999 }}>
                 STRONG EVIDENCE
               </span>
             </div>
@@ -269,10 +274,10 @@ export default async function HomePage() {
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 5 }}>
-                    <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 11, color: "#B9C2BC", fontWeight: 700 }}>
+                    <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11, color: "#B9C2BC", fontWeight: 800 }}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 11, letterSpacing: ".08em", textTransform: "uppercase", color: "#0F7A5A" }}>
+                    <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#0F7A5A" }}>
                       {item.category}
                     </span>
                   </div>
@@ -292,7 +297,7 @@ export default async function HomePage() {
               <div style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(30px,3vw,40px)", fontWeight: 600, color: "#17211C", lineHeight: 1, marginBottom: 6 }}>
                 {s.value}
               </div>
-              <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 4 }}>
+              <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11.5, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 4 }}>
                 {s.label}
               </div>
               <div style={{ fontSize: 12.5, color: "#6B7770" }}>{s.note}</div>
@@ -302,12 +307,10 @@ export default async function HomePage() {
       </section>
 
       {/* ── SEC. 01 — BROWSE BY GOAL ── */}
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px 88px" }}>
+      <section className="hp-sec" style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px 88px" }}>
         <div className="hp-section-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 34 }}>
           <div>
-            <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 12 }}>
-              Sec. 01 — Browse by goal
-            </div>
+            <Eyebrow>Browse by goal</Eyebrow>
             <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(28px,4vw,40px)", fontWeight: 500, letterSpacing: "-.015em", margin: 0 }}>
               Start with <em style={{ fontStyle: "italic", color: "#0F7A5A" }}>your objective</em>
             </h2>
@@ -338,7 +341,7 @@ export default async function HomePage() {
                 </svg>
               </div>
 
-              <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 11, opacity: 0.65, marginBottom: 14, letterSpacing: "0.08em" }}>{g.code}</div>
+              <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11, fontWeight: 700, opacity: 0.7, marginBottom: 14, letterSpacing: "0.14em", textTransform: "uppercase" }}>Goal Guide</div>
               <h3 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: 26, fontWeight: 500, margin: "0 0 10px", color: "#FFFFFF", lineHeight: 1.15 }}>{g.title}</h3>
               <p style={{ fontSize: 13.5, lineHeight: 1.6, color: "rgba(255,255,255,.72)", margin: "0 0 auto" }}>{g.desc}</p>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 20 }}>
@@ -352,12 +355,10 @@ export default async function HomePage() {
       </section>
 
       {/* ── SEC. 02 — EDITOR'S PICKS ── */}
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px 88px" }}>
+      <section className="hp-sec hp-sec-flush" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px 88px" }}>
         <div className="hp-section-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 34 }}>
           <div>
-            <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 12 }}>
-              Sec. 02 — Fitlab Selects 2026
-            </div>
+            <Eyebrow>Fitlab Selects 2026</Eyebrow>
             <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(28px,4vw,40px)", fontWeight: 500, letterSpacing: "-.015em", margin: 0 }}>
               The editor&apos;s <em style={{ fontStyle: "italic", color: "#0F7A5A" }}>picks</em>
             </h2>
@@ -374,16 +375,16 @@ export default async function HomePage() {
               className="picks-card"
               style={{ textDecoration: "none", color: "inherit", borderRadius: 16, border: "1px solid #E4E8E5", overflow: "hidden", display: "flex", flexDirection: "column", background: "#FFFFFF" }}
             >
-              {/* Image area */}
-              <div className="img-zoom" style={{ position: "relative", aspectRatio: "1/0.9", background: pick.bg, backgroundImage: `repeating-linear-gradient(45deg,${pick.stripeColor} 0 14px,transparent 14px 28px)`, overflow: "hidden" }}>
+              {/* Image area — clean flat tint, no stripes */}
+              <div className="img-zoom" style={{ position: "relative", aspectRatio: "1/0.9", background: "#F6F8F6", borderBottom: "1px solid #EEF1EF", overflow: "hidden" }}>
                 <Image
                   src={pick.image}
                   alt={pick.title}
                   fill
-                  style={{ objectFit: "contain", objectPosition: "center", padding: "16px" }}
+                  style={{ objectFit: "contain", objectPosition: "center", padding: "18px" }}
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
-                <span style={{ position: "absolute", top: 14, left: 14, fontFamily: "var(--font-jetbrains), monospace", fontSize: 13, fontWeight: 600, color: "#6B7770", zIndex: 1 }}>
+                <span style={{ position: "absolute", top: 14, left: 14, fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, color: "#8A938C", zIndex: 1 }}>
                   #{pick.rank}
                 </span>
                 <span style={{ position: "absolute", top: 10, right: 14, width: 42, height: 42, borderRadius: "50%", background: "#0F7A5A", border: "2px solid rgba(255,255,255,0.85)", boxShadow: "0 2px 10px rgba(10,30,22,0.25)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: 20, fontWeight: 700, color: "#FFFFFF", zIndex: 1 }}>
@@ -392,7 +393,7 @@ export default async function HomePage() {
               </div>
               {/* Content */}
               <div style={{ padding: "18px 20px 20px", display: "flex", flexDirection: "column", flex: 1 }}>
-                <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 10.5, letterSpacing: ".1em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 9 }}>
+                <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 9 }}>
                   {pick.category} · {pick.brand}
                 </div>
                 <h3 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: 20, fontWeight: 600, lineHeight: 1.2, margin: "0 0 10px", color: "#17211C" }}>
@@ -411,7 +412,7 @@ export default async function HomePage() {
       <section style={{ background: "#F6F8F6", borderTop: "1px solid #E4E8E5", borderBottom: "1px solid #E4E8E5" }}>
         <div className="animate-fade-up" style={{ maxWidth: 1280, margin: "0 auto", padding: "28px 24px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 16 }}>
-            <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", color: "#0F7A5A" }}>
+            <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, letterSpacing: ".13em", textTransform: "uppercase", color: "#0F7A5A" }}>
               Browse by category
             </div>
             <Link href="/category" style={{ color: "#0F7A5A", fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" }}>
@@ -429,12 +430,10 @@ export default async function HomePage() {
       </section>
 
       {/* ── SEC. 03 — LATEST REVIEWS ── */}
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px 88px" }}>
+      <section className="hp-sec" style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px 88px" }}>
         <div className="hp-section-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 34 }}>
           <div>
-            <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 12 }}>
-              Sec. 03 — Latest reviews
-            </div>
+            <Eyebrow>Latest reviews</Eyebrow>
             <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(28px,4vw,40px)", fontWeight: 500, letterSpacing: "-.015em", margin: 0 }}>
               Fresh from the <em style={{ fontStyle: "italic", color: "#0F7A5A" }}>test bench</em>
             </h2>
@@ -473,7 +472,7 @@ export default async function HomePage() {
                 </span>
               </div>
               <div style={{ padding: "16px 18px 18px", display: "flex", flexDirection: "column", flex: 1 }}>
-                <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 10.5, letterSpacing: ".1em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 8 }}>
+                <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 8 }}>
                   {r.category}{r.brand ? ` · ${r.brand}` : ""}
                 </div>
                 <h3 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: 18.5, fontWeight: 600, lineHeight: 1.22, margin: "0 0 10px", color: "#17211C", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
@@ -490,11 +489,9 @@ export default async function HomePage() {
 
       {/* ── SEC. 04 — FREE TOOLS ── */}
       <section style={{ background: "#F6F8F6", borderTop: "1px solid #E4E8E5", borderBottom: "1px solid #E4E8E5" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px" }}>
+        <div className="hp-sec" style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px" }}>
           <div style={{ marginBottom: 34 }}>
-            <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 12 }}>
-              Sec. 04 — Free tools
-            </div>
+            <Eyebrow>Free tools</Eyebrow>
             <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(28px,4vw,40px)", fontWeight: 500, letterSpacing: "-.015em", margin: 0 }}>
               Calculators &amp; <em style={{ fontStyle: "italic", color: "#0F7A5A" }}>lookups</em>
             </h2>
@@ -548,11 +545,9 @@ export default async function HomePage() {
       </section>
 
       {/* ── SEC. 05 — RECOMMENDED READS ── */}
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px 88px" }}>
+      <section className="hp-sec" style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px 88px" }}>
         <div style={{ marginBottom: 28 }}>
-          <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 12 }}>
-            Sec. 05 — Recommended reads
-          </div>
+          <Eyebrow>Recommended reads</Eyebrow>
           <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(28px,4vw,40px)", fontWeight: 500, letterSpacing: "-.015em", margin: 0 }}>
             Worth <em style={{ fontStyle: "italic", color: "#0F7A5A" }}>your time</em>
           </h2>
@@ -562,7 +557,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── NEWSLETTER — mid-page capture ── */}
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px 88px" }}>
+      <section className="hp-sec hp-sec-flush" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px 88px" }}>
         <div className="hp-newsletter-grid animate-fade-up" style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1.1fr .9fr", background: "linear-gradient(120deg,#E7F2EC,#F2F8F4)" }}>
           <div className="hp-newsletter-inner" style={{ padding: "54px 52px" }}>
             <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: 38, fontWeight: 500, letterSpacing: "-.01em", margin: "0 0 14px", lineHeight: 1.08 }}>
@@ -589,7 +584,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── INGREDIENT LIBRARY PROMO ── */}
-      <section style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px 88px" }}>
+      <section className="hp-sec hp-sec-flush" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px 88px" }}>
         <div className="layout-ingredient-promo">
 
           {/* Left Column: 3 Stacked Cards */}
@@ -657,12 +652,10 @@ export default async function HomePage() {
 
       {/* ── SEC. 06 — FROM THE LAB ── */}
       <section style={{ background: "#F6F8F6", borderTop: "1px solid #E4E8E5" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px" }}>
+        <div className="hp-sec" style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 24px" }}>
           <div className="hp-section-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 34 }}>
             <div>
-              <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 12 }}>
-                Sec. 06 — From the lab
-              </div>
+              <Eyebrow>From the lab</Eyebrow>
               <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(28px,4vw,40px)", fontWeight: 500, letterSpacing: "-.015em", margin: 0 }}>
                 Latest <em style={{ fontStyle: "italic", color: "#0F7A5A" }}>research</em>
               </h2>
@@ -700,11 +693,11 @@ export default async function HomePage() {
                 </div>
                 <div style={{ padding: 22, display: "flex", flexDirection: "column", flex: 1 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 11, flexWrap: "wrap" }}>
-                    <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 11, letterSpacing: ".08em", textTransform: "uppercase", color: "#0F7A5A" }}>
+                    <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#0F7A5A" }}>
                       {brief.type}
                     </span>
                     {brief.entry && (
-                      <span style={{ fontSize: 11, fontWeight: 700, color: "#0A4F3B", background: "#E7F2EC", padding: "2px 8px", borderRadius: 5, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: "#0A4F3B", background: "#E7F2EC", padding: "2px 8px", borderRadius: 999, textTransform: "uppercase", letterSpacing: "0.04em" }}>
                         {brief.entry.evidence}
                       </span>
                     )}
@@ -727,9 +720,7 @@ export default async function HomePage() {
         <div className="hp-editorial-grid" style={{ maxWidth: 1280, margin: "0 auto", padding: "84px 24px", display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 80, alignItems: "start" }}>
           {/* Left */}
           <div>
-            <div style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", color: "#4A9A78", marginBottom: 20 }}>
-              Sec. 07 — Editorial standards
-            </div>
+            <Eyebrow tone="dark">Editorial standards</Eyebrow>
             <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(30px,3.5vw,44px)", fontWeight: 500, color: "#FFFFFF", letterSpacing: "-.02em", lineHeight: 1.1, margin: "0 0 36px" }}>
               Why you can trust us on your health journey
             </h2>
