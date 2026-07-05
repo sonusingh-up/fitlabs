@@ -11,6 +11,8 @@ import type { ReviewRating } from "@/lib/types";
 import TrustPillars from "@/components/ui/TrustPillars";
 import NewsletterForm from "@/components/ui/NewsletterForm";
 import RecommendedReads from "@/components/ui/RecommendedReads";
+import { Reveal, Stagger, StaggerItem, StaggerLink } from "@/components/ui/Reveal";
+import CountUp from "@/components/ui/CountUp";
 
 // ─────────────────────────────────────────────────────────────────
 // AUTO-REVALIDATION (TIME-BASED)
@@ -291,19 +293,19 @@ export default async function HomePage() {
 
       {/* ── SITE STATS STRIP ── */}
       <section style={{ borderTop: "1px solid #E4E8E5", borderBottom: "1px solid #E4E8E5", background: "#FBFCFB" }}>
-        <div className="hp-stats-strip animate-fade-up" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
+        <Stagger className="hp-stats-strip" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
           {SITE_STATS.map((s) => (
-            <div key={s.label} className="hp-stat-cell">
+            <StaggerItem key={s.label} className="hp-stat-cell">
               <div style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(30px,3vw,40px)", fontWeight: 600, color: "#17211C", lineHeight: 1, marginBottom: 6 }}>
-                {s.value}
+                <CountUp value={Number(s.value)} />
               </div>
               <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11.5, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", color: "#0F7A5A", marginBottom: 4 }}>
                 {s.label}
               </div>
               <div style={{ fontSize: 12.5, color: "#6B7770" }}>{s.note}</div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* ── SEC. 01 — BROWSE BY GOAL ── */}
@@ -319,19 +321,16 @@ export default async function HomePage() {
             All goal guides →
           </Link>
         </div>
-        <div className="hp-goal-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 22 }}>
-          {GOAL_CARDS.map((g, i) => (
-            <Link
+        <Stagger className="hp-goal-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 22 }}>
+          {GOAL_CARDS.map((g) => (
+            <StaggerLink
               key={g.code}
               href={g.href}
-              className="hover-featured hp-goal-card"
+              className="hp-goal-card"
               style={{
                 textDecoration: "none", color: "#FFFFFF", borderRadius: 16, background: g.bg,
                 display: "flex", flexDirection: "column", minHeight: 300, padding: 26,
                 position: "relative", overflow: "hidden",
-                transition: "transform 200ms var(--ease-out-expo)",
-                animation: "fadeUp 0.55s cubic-bezier(0.16,1,0.3,1) both",
-                animationDelay: `${i * 85 + 60}ms`,
               }}
             >
               {/* Arrow affordance */}
@@ -349,9 +348,9 @@ export default async function HomePage() {
                   <span key={t} style={{ fontSize: 11, background: "rgba(255,255,255,.14)", border: "1px solid rgba(255,255,255,.2)", padding: "4px 10px", borderRadius: 20, letterSpacing: "0.02em" }}>{t}</span>
                 ))}
               </div>
-            </Link>
+            </StaggerLink>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* ── SEC. 02 — EDITOR'S PICKS ── */}
@@ -367,9 +366,9 @@ export default async function HomePage() {
             All reviewed products →
           </Link>
         </div>
-        <div className="hp-picks-grid animate-fade-up" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 22 }}>
+        <Stagger className="hp-picks-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 22 }}>
           {EDITOR_PICKS.map((pick) => (
-            <Link
+            <StaggerLink
               key={pick.slug}
               href={`/reviews/${pick.slug}`}
               className="picks-card"
@@ -403,14 +402,14 @@ export default async function HomePage() {
                   {pick.specs}
                 </p>
               </div>
-            </Link>
+            </StaggerLink>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* ── CATEGORY BROWSER BAND ── */}
       <section style={{ background: "#F6F8F6", borderTop: "1px solid #E4E8E5", borderBottom: "1px solid #E4E8E5" }}>
-        <div className="animate-fade-up" style={{ maxWidth: 1280, margin: "0 auto", padding: "28px 24px" }}>
+        <Reveal style={{ maxWidth: 1280, margin: "0 auto", padding: "28px 24px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 16 }}>
             <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, letterSpacing: ".13em", textTransform: "uppercase", color: "#0F7A5A" }}>
               Browse by category
@@ -426,7 +425,7 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── SEC. 03 — LATEST REVIEWS ── */}
@@ -442,9 +441,9 @@ export default async function HomePage() {
             All {totalReviews} reviews →
           </Link>
         </div>
-        <div className="hp-latest-grid animate-fade-up">
+        <Stagger className="hp-latest-grid">
           {latest.map((r) => (
-            <Link
+            <StaggerLink
               key={r.slug}
               href={`/reviews/${r.slug}`}
               className="hub-card"
@@ -482,9 +481,9 @@ export default async function HomePage() {
                   {r.publishedAt ? fmtDate(r.publishedAt) : ""} · FSP scored
                 </div>
               </div>
-            </Link>
+            </StaggerLink>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* ── SEC. 04 — FREE TOOLS ── */}
@@ -496,7 +495,7 @@ export default async function HomePage() {
               Calculators &amp; <em style={{ fontStyle: "italic", color: "#0F7A5A" }}>lookups</em>
             </h2>
           </div>
-          <div className="hp-tools-grid animate-fade-up" style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 22 }}>
+          <Reveal className="hp-tools-grid" style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 22 }}>
             {/* Feature card */}
             <div className="hp-tools-feature" style={{ borderRadius: 20, background: "linear-gradient(140deg,#E7F2EC,#F2F8F4)", padding: "42px 40px", display: "grid", gridTemplateColumns: "1fr auto", gap: 24, alignItems: "start", overflow: "hidden", position: "relative" }}>
               <div style={{ display: "flex", flexDirection: "column" }}>
@@ -540,7 +539,7 @@ export default async function HomePage() {
                 </Link>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -558,7 +557,7 @@ export default async function HomePage() {
 
       {/* ── NEWSLETTER — mid-page capture ── */}
       <section className="hp-sec hp-sec-flush" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px 88px" }}>
-        <div className="hp-newsletter-grid animate-fade-up" style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1.1fr .9fr", background: "linear-gradient(120deg,#E7F2EC,#F2F8F4)" }}>
+        <Reveal className="hp-newsletter-grid" style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1.1fr .9fr", background: "linear-gradient(120deg,#E7F2EC,#F2F8F4)" }}>
           <div className="hp-newsletter-inner" style={{ padding: "54px 52px" }}>
             <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: 38, fontWeight: 500, letterSpacing: "-.01em", margin: "0 0 14px", lineHeight: 1.08 }}>
               Evidence first.<br />Noise never.
@@ -580,7 +579,7 @@ export default async function HomePage() {
               sizes="(max-width: 768px) 100vw, 45vw"
             />
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── INGREDIENT LIBRARY PROMO ── */}
@@ -664,9 +663,9 @@ export default async function HomePage() {
               All articles →
             </Link>
           </div>
-          <div className="hp-lab-grid animate-fade-up" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}>
+          <Stagger className="hp-lab-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}>
             {latestResearch.map((brief, i) => (
-              <Link
+              <StaggerLink
                 key={brief.slug}
                 href={`/research/${brief.slug}/`}
                 className="hub-card research-card-link"
@@ -709,9 +708,9 @@ export default async function HomePage() {
                     {brief.entry ? fmtDate(brief.entry.date) : "2026"} · {brief.mins} min read
                   </div>
                 </div>
-              </Link>
+              </StaggerLink>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
