@@ -179,116 +179,66 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ── HERO ── */}
-      <section className="hp-hero-grid" style={{ maxWidth: 1280, margin: "0 auto", padding: "56px 24px 64px", display: "grid", gridTemplateColumns: "1.55fr 1fr", gap: 56, alignItems: "start" }}>
+      {/* -- HERO -- */}
+      <section className="hp-hero-grid" style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 24px 72px", display: "grid", gridTemplateColumns: "1.05fr 0.95fr", gap: 56, alignItems: "center" }}>
 
-        {/* Featured article */}
-        <article>
-          <Link href="/blog/sleep-window-anti-aging" className="hp-hero-link" style={{ textDecoration: "none", color: "inherit", display: "block" }}>
-            <div className="img-zoom" style={{ width: "100%", aspectRatio: "16/10", borderRadius: 20, overflow: "hidden", position: "relative" }}>
-              <Image
-                src="/lifestyle/sleep_longevity.png"
-                alt="Woman sleeping peacefully — sleep duration and anti-aging research"
-                fill
-                style={{ objectFit: "cover", objectPosition: "center 30%" }}
-                sizes="(max-width: 768px) 100vw, 55vw"
-                priority
-              />
-            </div>
+        {/* Left -- brand statement + CTAs */}
+        <div className="hp-hero-copy" style={{ maxWidth: 560 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 18 }}>
+            <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#0F7A5A" }}>Evidence-led</span>
+            <span style={{ width: 4, height: 4, borderRadius: "50%", background: "#CFD6D1" }} />
+            <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#0F7A5A" }}>No sponsors</span>
+          </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "22px 0 12px" }}>
-              <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: "#0F7A5A" }}>
-                Longevity &amp; Sleep
-              </span>
-              <span style={{ height: 13, width: 1, background: "#CFD6D1" }} />
-              <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".04em", color: "#0A4F3B", background: "#E7F2EC", padding: "3px 9px", borderRadius: 999 }}>
-                STRONG EVIDENCE
-              </span>
-            </div>
+          <h1 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(34px,4.8vw,54px)", fontWeight: 500, letterSpacing: "-.025em", lineHeight: 1.04, margin: "0 0 20px", textWrap: "balance" as React.CSSProperties["textWrap"] }}>
+            Smarter supplement decisions, <em style={{ fontStyle: "italic", fontWeight: 400, color: "#3F4B43" }}>backed by the research.</em>
+          </h1>
 
-            <h1 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(32px,4vw,46px)", fontWeight: 500, letterSpacing: "-.02em", lineHeight: 1.07, margin: "0 0 16px", textWrap: "balance" as React.CSSProperties["textWrap"] }}>
-              The Perfect Sleep Window: Why 6.4&ndash;7.8 Hours Is the Anti-Aging Sweet Spot
-            </h1>
-            <p style={{ fontSize: "clamp(16px, 2.5vw, 18px)", lineHeight: 1.65, color: "#586259", margin: "0 0 18px", maxWidth: 620 }}>
-              We read 40+ cohort studies on sleep duration and mortality. The protective range is narrower — and more specific — than the &ldquo;eight hours&rdquo; rule suggests.
-            </p>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              {/* Avatar — FL initials */}
-              <span style={{ width: 36, height: 36, borderRadius: "50%", background: "#0F7A5A", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "var(--font-jetbrains), monospace", fontSize: 11, fontWeight: 700, color: "#FFFFFF", letterSpacing: "0.04em" }}>
-                FL
-              </span>
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "5px 10px" }}>
-                <span style={{ fontSize: 14, color: "#586259" }}>
-                  By <strong style={{ color: "#17211C" }}>Fitlab Research Team</strong>
-                </span>
-                {/* Peer-reviewed badge */}
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#E7F2EC", border: "1px solid #C9DFD4", borderRadius: 6, padding: "3px 9px", fontSize: 12, color: "#0A4F3B", fontWeight: 600, whiteSpace: "nowrap" }}>
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  Pankaj Singh, B. Pharm
-                </span>
-                <span style={{ height: 12, width: 1, background: "#CFD6D1", flexShrink: 0 }} />
-                <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 11, color: "#6B7770", letterSpacing: "0.04em", whiteSpace: "nowrap" }}>
-                  May 2026 · 9 min
-                </span>
-              </div>
-            </div>
-          </Link>
-        </article>
+          <p style={{ fontSize: "clamp(16px,2.2vw,19px)", lineHeight: 1.6, color: "#586259", margin: "0 0 28px", maxWidth: 500 }}>
+            Every product is scored on the Fitlab Scoring Protocol &mdash; formula quality, label transparency, third-party testing, and value. Independent, evidence-led, and never for sale.
+          </p>
 
-        {/* Trending sidebar — horizontal strip on mobile */}
-        <aside className="hp-hero-aside">
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 22 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14A474" strokeWidth="2.4">
-                <path d="M3 17l6-6 4 4 8-8" /><path d="M21 7v5h-5" />
-              </svg>
-              <h2 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: 24, fontWeight: 600, margin: 0 }}>
-                Trending now
-              </h2>
-            </div>
-            <Link href="/blog" style={{ fontSize: 13, fontWeight: 700, color: "#0F7A5A", textDecoration: "none", whiteSpace: "nowrap" }}>
-              View all →
+          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", marginBottom: 28 }}>
+            <Link href="/reviews" className="btn-primary" style={{ fontSize: 15 }}>Browse reviews</Link>
+            <Link href="/goals" className="tool-card-link" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 22px", border: "1px solid #D7DDD9", borderRadius: 10, color: "#17211C", fontWeight: 700, fontSize: 15, textDecoration: "none", background: "#FFFFFF" }}>
+              Browse by goal &rarr;
             </Link>
           </div>
 
-          <div className="hp-trending-list">
-            {allArticles
-              .filter(a => a.slug !== "sleep-window-anti-aging")
-              .sort((a, b) => b.date.localeCompare(a.date))
-              .slice(0, 4)
-              .map((item, i) => (
-              <Link
-                key={item.slug}
-                href={item.href}
-                className="hp-trending-item"
-                style={{ display: "flex", gap: 16, textDecoration: "none", color: "inherit", paddingBottom: 20, marginBottom: 20, borderBottom: i < 3 ? "1px solid #E4E8E5" : "none", alignItems: "center" }}
-              >
-                <div className="img-zoom" style={{ width: 88, height: 88, flex: "none", borderRadius: 12, overflow: "hidden", position: "relative" }}>
-                  <Image
-                    src={getArticleImage(item)}
-                    alt={item.title}
-                    fill
-                    style={{ objectFit: "cover" }}
-                    sizes="88px"
-                  />
-                </div>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 5 }}>
-                    <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11, color: "#B9C2BC", fontWeight: 800 }}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#0F7A5A" }}>
-                      {item.category}
-                    </span>
-                  </div>
-                  <div style={{ fontWeight: 700, fontSize: 15, lineHeight: 1.28 }}>{item.title}</div>
-                </div>
-              </Link>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 20px" }}>
+            {["Independently scored", "No sponsored verdicts", "Every claim cited"].map((t) => (
+              <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13.5, color: "#3F4B43", fontWeight: 500 }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0F7A5A" strokeWidth="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                {t}
+              </span>
             ))}
           </div>
-        </aside>
+        </div>
+
+        {/* Right -- product visual */}
+        <div className="hp-hero-visual" style={{ position: "relative" }}>
+          <div className="img-zoom hp-hero-image" style={{ position: "relative", width: "100%", aspectRatio: "4 / 5", borderRadius: 24, overflow: "hidden", backgroundColor: "#F3F1EC" }}>
+            <Image
+              src="/lifestyle/supplement_product.png"
+              alt="Supplement product on a marble surface, independently reviewed"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 45vw"
+              style={{ objectFit: "cover", objectPosition: "center" }}
+            />
+          </div>
+
+          {/* Floating trust chip (desktop only) */}
+          <div className="hidden sm:flex hp-hero-chip" style={{ position: "absolute", left: -16, bottom: 28, alignItems: "center", gap: 12, background: "#FFFFFF", borderRadius: 14, boxShadow: "0 12px 32px -10px rgba(10,30,22,0.28)", padding: "12px 16px" }}>
+            <div style={{ width: 42, height: 42, borderRadius: "50%", background: "#E7F2EC", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0F7A5A" strokeWidth="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9 12l2 2 4-4" /></svg>
+            </div>
+            <div>
+              <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 9.5, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#6B7770", marginBottom: 2 }}>FSP scored</div>
+              <div style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: 15, fontWeight: 700, color: "#17211C", lineHeight: 1.15 }}>Five pillars, one honest score</div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ── SITE STATS STRIP ── */}
