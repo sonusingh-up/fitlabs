@@ -209,7 +209,7 @@
 }
 .promo-big-card {
   flex: 2.2;
-  border-radius: 24px;
+  border-radius: 20px;
   background: linear-gradient(180deg, #2D8681 0%, #87BEB6 100%);
   padding: 64px 48px 0;
   display: flex;
@@ -1919,6 +1919,75 @@ section[id]:not(.rv-section), details[id] { scroll-margin-top: 84px; }
 .footer-bottom-link:hover { color: #FFFFFF !important; }
 
 /* ══════════════════════════════════════════════════════════════════
+   HOMEPAGE — STATS STRIP, CATEGORY PILLS, LATEST REVIEWS, IMAGE ZOOM
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Site stats band under hero */
+.hp-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.hp-stat-cell { padding: 30px 28px; }
+.hp-stat-cell + .hp-stat-cell { border-left: 1px solid #E4E8E5; }
+.hp-stat-cell:first-child { padding-left: 0; }
+
+/* Category browser pills */
+.hp-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #D7DDD9;
+  background: #FFFFFF;
+  color: #3F4B43;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: var(--font-hanken), sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-instant) var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hp-cat-pill:hover {
+    border-color: #0F7A5A;
+    color: #0F7A5A;
+    background: #F2F8F4;
+  }
+}
+.hp-cat-pill:active { transform: scale(0.97); }
+
+/* Latest reviews grid */
+.hp-latest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+@media (max-width: 1024px) and (min-width: 768px) {
+  .hp-latest-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Image hover zoom — wrap any next/image fill container with .img-zoom */
+.img-zoom img {
+  transition: transform 700ms var(--ease-out-expo);
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover .img-zoom img,
+  .img-zoom:hover img {
+    transform: scale(1.045);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .img-zoom img { transition: none; }
+  a:hover .img-zoom img,
+  .img-zoom:hover img { transform: none !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
    RESPONSIVE
    ══════════════════════════════════════════════════════════════════ */
 
@@ -1937,14 +2006,56 @@ section[id]:not(.rv-section), details[id] { scroll-margin-top: 84px; }
    ══════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 767px) {
-  /* Hero: single-column, hide trending sidebar */
+  /* Hero: single-column; trending becomes a horizontal snap strip below */
   .hp-hero-grid {
     grid-template-columns: 1fr !important;
     padding-top: 32px !important;
     padding-bottom: 40px !important;
-    gap: 0 !important;
+    gap: 40px !important;
   }
-  .hp-hero-aside { display: none !important; }
+  .hp-trending-list {
+    display: flex !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 12px !important;
+    padding-bottom: 8px;
+  }
+  .hp-trending-list::-webkit-scrollbar { display: none; }
+  .hp-trending-item {
+    flex: 0 0 270px;
+    scroll-snap-align: start;
+    border: 1px solid #E4E8E5 !important;
+    border-radius: 14px;
+    padding: 12px !important;
+    margin-bottom: 0 !important;
+    background: #FFFFFF;
+  }
+
+  /* Stats strip: 2×2 grid */
+  .hp-stats-strip { grid-template-columns: repeat(2, 1fr) !important; }
+  .hp-stat-cell { padding: 20px 14px !important; border-left: none !important; }
+  .hp-stat-cell:first-child { padding-left: 14px !important; }
+  .hp-stat-cell:nth-child(even) { border-left: 1px solid #E4E8E5 !important; }
+  .hp-stat-cell:nth-child(n + 3) { border-top: 1px solid #E4E8E5; }
+
+  /* Latest reviews: horizontal snap carousel */
+  .hp-latest-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+    scrollbar-width: none !important;
+    gap: 14px !important;
+    padding-bottom: 10px !important;
+  }
+  .hp-latest-grid::-webkit-scrollbar { display: none; }
+  .hp-latest-grid > a {
+    flex: 0 0 75vw !important;
+    max-width: 300px !important;
+    scroll-snap-align: start !important;
+  }
 
   /* Newsletter: single-column, hide decorative image, scale heading */
   .hp-newsletter-grid { grid-template-columns: 1fr !important; }
