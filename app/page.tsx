@@ -215,29 +215,29 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* Right -- product visual */}
-        <div className="hp-hero-visual" style={{ position: "relative" }}>
-          <div className="img-zoom hp-hero-image" style={{ position: "relative", width: "100%", aspectRatio: "4 / 5", borderRadius: 24, overflow: "hidden", backgroundColor: "#F3F1EC" }}>
-            <Image
-              src="/lifestyle/supplement_product.png"
-              alt="Supplement product on a marble surface, independently reviewed"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 45vw"
-              style={{ objectFit: "cover", objectPosition: "center" }}
-            />
-          </div>
-
-          {/* Floating trust chip (desktop only) */}
-          <div className="hidden sm:flex hp-hero-chip" style={{ position: "absolute", left: -16, bottom: 28, alignItems: "center", gap: 12, background: "#FFFFFF", borderRadius: 14, boxShadow: "0 12px 32px -10px rgba(10,30,22,0.28)", padding: "12px 16px" }}>
-            <div style={{ width: 42, height: 42, borderRadius: "50%", background: "#E7F2EC", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0F7A5A" strokeWidth="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9 12l2 2 4-4" /></svg>
-            </div>
-            <div>
-              <div style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 9.5, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#6B7770", marginBottom: 2 }}>FSP scored</div>
-              <div style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: 15, fontWeight: 700, color: "#17211C", lineHeight: 1.15 }}>Five pillars, one honest score</div>
-            </div>
-          </div>
+        {/* Right -- editorial story card: warm light through vertical striations */}
+        <div className="hp-hero-visual">
+          <Link href="/methodology" className="hero-flora" aria-label="See how we score — the Fitlab Scoring Protocol">
+            <span className="hero-flora-blinds" aria-hidden="true" />
+            <span className="hero-flora-streaks" aria-hidden="true" />
+            <span className="hero-flora-vignette" aria-hidden="true" />
+            <span className="hero-flora-grain" aria-hidden="true" />
+            <span className="hero-flora-content">
+              <span className="hero-flora-mark" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="#F8F2E9">
+                  <ellipse cx="16" cy="9.2" rx="4.1" ry="6.3" />
+                  <ellipse cx="16" cy="22.8" rx="4.1" ry="6.3" />
+                  <ellipse cx="9.2" cy="16" rx="6.3" ry="4.1" />
+                  <ellipse cx="22.8" cy="16" rx="6.3" ry="4.1" />
+                </svg>
+              </span>
+              <span className="hero-flora-word">Fitlab</span>
+              <span className="hero-flora-sub">Scoring Protocol</span>
+            </span>
+            <span className="hero-flora-link">
+              See how we score <span aria-hidden="true">→</span>
+            </span>
+          </Link>
         </div>
       </section>
 
