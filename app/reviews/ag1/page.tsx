@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import ReadingProgress from "@/components/ui/ReadingProgress";
+import StickyBuyBar from "@/components/ui/StickyBuyBar";
+import AG1Toc from "./AG1Toc";
 
 export const revalidate = 3600;
 
@@ -206,6 +209,23 @@ const h2: React.CSSProperties = { ...serif, fontSize: 26, fontWeight: 800, color
 const bodyP: React.CSSProperties = { fontSize: 16, lineHeight: 1.78, color: "#2D2926", margin: "0 0 18px" };
 const barColor = (s: number) => (s >= 7 ? "#0F7A5A" : s >= 5 ? "#C98A1E" : "#B4483C");
 
+function Stars({ score, size = 15 }: { score: number; size?: number }) {
+  const pct = (score / 10) * 100;
+  return (
+    <span style={{ position: "relative", display: "inline-block", lineHeight: 1 }} aria-label={`${score} out of 10`}>
+      <span style={{ color: "#DCE3DD", fontSize: size, letterSpacing: 2 }}>★★★★★</span>
+      <span style={{ position: "absolute", inset: 0, width: `${pct}%`, overflow: "hidden", whiteSpace: "nowrap", color: "#E8A62E", fontSize: size, letterSpacing: 2 }}>★★★★★</span>
+    </span>
+  );
+}
+
+const verdictBand =
+  OVERALL >= 8.5 ? { t: "Excellent", c: "#0F7A5A", bg: "#EAF5EF" }
+  : OVERALL >= 7 ? { t: "Very good", c: "#0F7A5A", bg: "#EDF6F1" }
+  : OVERALL >= 5.5 ? { t: "Good", c: "#0F7A5A", bg: "#F2F8F4" }
+  : OVERALL >= 4 ? { t: "Mixed", c: "#C98A1E", bg: "#FBF3E4" }
+  : { t: "Poor", c: "#B4483C", bg: "#FBEEEB" };
+
 function ScoreRing({ value, size = 108, stroke = 12 }: { value: number; size?: number; stroke?: number }) {
   const pct = Math.round((value / 10) * 100);
   const inner = size - stroke * 2;
@@ -259,6 +279,9 @@ export default function AG1ReviewPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+
+      <ReadingProgress />
+      <StickyBuyBar productName="AG1 (Athletic Greens)" brand="AG" price="$79–99/mo" url={AFFILIATE_URL} />
 
       <div style={{ background: "#FFFFFF" }}>
         {/* Affiliate disclosure */}
@@ -333,7 +356,7 @@ export default function AG1ReviewPage() {
               </div>
 
               {/* 30-second verdict */}
-              <section id="verdict">
+              <section id="verdict" style={{ scrollMarginTop: 88 }}>
                 <p style={{ ...bodyP, fontSize: 17, color: "#2D2926" }}>{intro}</p>
                 <div style={{ background: "#FFF5EB", border: "1px solid #EBD8C3", borderLeft: "4px solid #C98A1E", borderRadius: 12, padding: "20px 24px", marginBottom: 30 }}>
                   <div style={{ ...label, color: "#7A5A0A", marginBottom: 8 }}>The verdict in 30 seconds</div>
@@ -352,7 +375,7 @@ export default function AG1ReviewPage() {
               </section>
 
               {/* SCORECARD */}
-              <section id="score" style={{ paddingTop: 40 }}>
+              <section id="score" style={{ paddingTop: 40, scrollMarginTop: 88 }}>
                 <h2 style={h2}>How we scored it</h2>
                 <p style={{ fontSize: 14, color: "#6B7770", margin: "0 0 24px" }}>Five weighted pillars — quality and testing pull the score up; transparency and value drag it down.</p>
                 <div style={{ display: "grid", gap: 16 }}>
@@ -375,7 +398,7 @@ export default function AG1ReviewPage() {
               </section>
 
               {/* WHAT IS AG1 + lifestyle image */}
-              <section id="whatis" style={{ paddingTop: 40 }}>
+              <section id="whatis" style={{ paddingTop: 40, scrollMarginTop: 88 }}>
                 <h2 style={h2}>What AG1 is — and what using it is like</h2>
                 <p style={bodyP}>{whatisParas[0]}</p>
                 <figure style={{ margin: "8px 0 22px" }}>
@@ -388,7 +411,7 @@ export default function AG1ReviewPage() {
               </section>
 
               {/* INGREDIENTS */}
-              <section id="ingredients" style={{ paddingTop: 40 }}>
+              <section id="ingredients" style={{ paddingTop: 40, scrollMarginTop: 88 }}>
                 <h2 style={h2}>What&apos;s actually in it</h2>
                 {ingredientParas.map((t, i) => <p key={i} style={bodyP}>{t}</p>)}
                 <p style={{ ...bodyP, marginBottom: 14 }}>{megadoseIntro}</p>
@@ -416,7 +439,7 @@ export default function AG1ReviewPage() {
               </section>
 
               {/* EVIDENCE */}
-              <section id="evidence" style={{ paddingTop: 40 }}>
+              <section id="evidence" style={{ paddingTop: 40, scrollMarginTop: 88 }}>
                 <h2 style={h2}>Does the evidence hold up?</h2>
                 {evidenceParas.map((t, i) => <p key={i} style={bodyP}>{t}</p>)}
                 <div style={{ background: "#F2F8F4", border: "1px solid #CFE6DB", borderLeft: "4px solid #0F7A5A", borderRadius: 12, padding: "18px 22px" }}>
@@ -426,7 +449,7 @@ export default function AG1ReviewPage() {
               </section>
 
               {/* PRICE & VALUE + charts */}
-              <section id="price" style={{ paddingTop: 40 }}>
+              <section id="price" style={{ paddingTop: 40, scrollMarginTop: 88 }}>
                 <h2 style={h2}>Price &amp; value</h2>
                 {priceParas.map((t, i) => <p key={i} style={bodyP}>{t}</p>)}
 
@@ -465,7 +488,7 @@ export default function AG1ReviewPage() {
               </section>
 
               {/* VS COMPETITION */}
-              <section id="vs" style={{ paddingTop: 40 }}>
+              <section id="vs" style={{ paddingTop: 40, scrollMarginTop: 88 }}>
                 <h2 style={h2}>AG1 vs. the competition</h2>
                 {vsParas.map((t, i) => <p key={i} style={bodyP}>{t}</p>)}
 
@@ -513,7 +536,7 @@ export default function AG1ReviewPage() {
               </section>
 
               {/* PROS & CONS */}
-              <section id="proscons" style={{ paddingTop: 40 }}>
+              <section id="proscons" style={{ paddingTop: 40, scrollMarginTop: 88 }}>
                 <h2 style={h2}>Pros &amp; cons</h2>
                 <div className="ag1-proscons" style={{ display: "grid", gap: 18 }}>
                   <div style={{ border: "1px solid #CFE6DB", background: "#F4FAF7", borderRadius: 16, padding: "22px 24px" }}>
@@ -545,7 +568,7 @@ export default function AG1ReviewPage() {
               </section>
 
               {/* FAQ */}
-              <section id="faq" style={{ paddingTop: 40 }}>
+              <section id="faq" style={{ paddingTop: 40, scrollMarginTop: 88 }}>
                 <h2 style={h2}>Frequently asked questions</h2>
                 <div style={{ border: "1px solid #E4E8E5", borderRadius: 14, overflow: "hidden" }}>
                   {faqs.map((f, i) => (
@@ -586,50 +609,73 @@ export default function AG1ReviewPage() {
 
             {/* STICKY SIDEBAR (desktop) */}
             <aside className="ag1-sidebar hidden lg:block">
-              <div style={{ border: "1px solid #E4E8E5", borderRadius: 18, overflow: "hidden", background: "#FFFFFF", boxShadow: "0 18px 40px -30px rgba(0,0,0,0.35)" }}>
-                <div style={{ background: "#F4FAF7", padding: 16, borderBottom: "1px solid #E4E8E5", display: "flex", justifyContent: "center" }}>
-                  <Image src="/products/ag1-pouch.webp" alt="AG1 pouch" width={1000} height={974} style={{ width: "100%", maxWidth: 200, height: "auto" }} />
-                </div>
-                <div style={{ padding: "18px 18px 20px" }}>
-                  <div style={{ ...serif, fontSize: 18, fontWeight: 800, color: "#17211C", lineHeight: 1.2 }}>AG1 (Athletic Greens)</div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "12px 0 14px" }}>
-                    <ScoreRing value={OVERALL} size={58} stroke={7} />
-                    <div>
-                      <div style={{ ...serif, fontSize: 22, fontWeight: 800, color: "#0F7A5A", lineHeight: 1 }}>6.2<span style={{ fontSize: 12, color: "#9CA3AF" }}>/10</span></div>
-                      <div style={{ fontSize: 12, color: "#6B7770" }}>$79–99 / mo · 30 servings</div>
+              <div className="ag1-side-scroll" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+
+                {/* Product card */}
+                <div style={{ border: "1px solid #E4E8E5", borderRadius: 18, overflow: "hidden", background: "#FFFFFF", boxShadow: "0 18px 44px -32px rgba(15,122,90,0.5)" }}>
+                  <div style={{ position: "relative", background: "linear-gradient(160deg,#F4FAF7 0%, #E7F1EC 100%)", padding: "18px 16px 12px", display: "flex", justifyContent: "center" }}>
+                    <span style={{ position: "absolute", top: 12, right: 12, display: "inline-flex", alignItems: "center", gap: 5, background: "#17211C", color: "#fff", fontSize: 9, fontWeight: 700, letterSpacing: "0.08em", padding: "4px 8px", borderRadius: 99 }}>
+                      <span style={{ width: 6, height: 6, borderRadius: 99, background: "#7FD6B4" }} />NSF · SPORT
+                    </span>
+                    <Image src="/products/ag1-pouch.webp" alt="AG1 pouch" width={1000} height={974} style={{ width: "100%", maxWidth: 168, height: "auto" }} />
+                  </div>
+
+                  <div style={{ padding: "16px 18px 18px" }}>
+                    <div style={{ ...serif, fontSize: 18, fontWeight: 800, color: "#17211C", lineHeight: 1.2 }}>AG1 (Athletic Greens)</div>
+                    <div style={{ fontSize: 12, color: "#8A938C", margin: "2px 0 12px" }}>Daily foundational nutrition</div>
+
+                    {/* rating row */}
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 12 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <Stars score={OVERALL} size={15} />
+                        <span style={{ ...serif, fontSize: 17, fontWeight: 800, color: "#17211C", lineHeight: 1 }}>{OVERALL.toFixed(1)}<span style={{ fontSize: 11, color: "#9CA3AF", fontWeight: 600 }}>/10</span></span>
+                      </div>
+                      <span style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase", color: verdictBand.c, background: verdictBand.bg, padding: "4px 9px", borderRadius: 99 }}>{verdictBand.t}</span>
+                    </div>
+
+                    {/* price */}
+                    <div style={{ display: "flex", alignItems: "baseline", gap: 7, marginBottom: 2 }}>
+                      <span style={{ ...serif, fontSize: 26, fontWeight: 800, color: "#17211C", lineHeight: 1 }}>$79<span style={{ fontSize: 16, color: "#6B7770" }}>–99</span></span>
+                      <span style={{ fontSize: 12.5, color: "#6B7770" }}>/ month</span>
+                    </div>
+                    <div style={{ fontSize: 11.5, color: "#8A938C", marginBottom: 14 }}>$2.63–3.30 per serving · 30 servings</div>
+
+                    <a href={AFFILIATE_URL} target="_blank" rel="sponsored nofollow noopener noreferrer" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, background: "linear-gradient(135deg,#14A474,#0F7A5A)", color: "#fff", fontWeight: 800, padding: "13px 16px", borderRadius: 12, textDecoration: "none", fontSize: 14, boxShadow: "0 10px 22px -12px rgba(15,122,90,0.8)" }}>
+                      Check price at AG1 <span aria-hidden style={{ fontSize: 12 }}>↗</span>
+                    </a>
+
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", marginTop: 12 }}>
+                      <span style={{ fontSize: 11, color: "#3F4B43", display: "inline-flex", alignItems: "center", gap: 4 }}><span style={{ color: "#0F7A5A", fontWeight: 800 }}>✓</span> NSF Certified</span>
+                      <span style={{ fontSize: 11, color: "#3F4B43", display: "inline-flex", alignItems: "center", gap: 4 }}><span style={{ color: "#0F7A5A", fontWeight: 800 }}>✓</span> 90-day guarantee</span>
                     </div>
                   </div>
-                  <a href={AFFILIATE_URL} target="_blank" rel="sponsored nofollow noopener noreferrer" style={{ display: "block", textAlign: "center", background: "#14A474", color: "#06120C", fontWeight: 800, padding: "12px 16px", borderRadius: 11, textDecoration: "none", fontSize: 14 }}>Check current price →</a>
                 </div>
 
-                {/* TOC */}
-                <div style={{ borderTop: "1px solid #E4E8E5", padding: "16px 18px" }}>
-                  <div style={{ ...label, color: "#6B7770", marginBottom: 12 }}>In this review</div>
-                  <nav style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-                    {toc.map((t) => (
-                      <a key={t.id} href={`#${t.id}`} style={{ fontSize: 13.5, color: "#3F4B43", textDecoration: "none", lineHeight: 1.35 }}>{t.label}</a>
-                    ))}
-                  </nav>
+                {/* TOC card (scroll-spy) */}
+                <div style={{ border: "1px solid #E4E8E5", borderRadius: 16, padding: "14px 12px 12px", background: "#FFFFFF" }}>
+                  <div style={{ ...label, color: "#6B7770", margin: "0 6px 8px" }}>In this review</div>
+                  <AG1Toc items={toc} />
                 </div>
 
-                {/* Key facts */}
-                <div style={{ borderTop: "1px solid #E4E8E5", padding: "16px 18px" }}>
+                {/* Key facts card */}
+                <div style={{ border: "1px solid #E4E8E5", borderRadius: 16, padding: "16px 18px", background: "#FFFFFF" }}>
                   <div style={{ ...label, color: "#6B7770", marginBottom: 12 }}>Key facts</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                     {keyFacts.map((f) => (
-                      <div key={f.k}>
-                        <div style={{ ...label, color: "#9CA3AF", fontSize: 9, marginBottom: 3 }}>{f.k}</div>
-                        <div style={{ fontSize: 13, color: "#17211C", lineHeight: 1.4 }}>{f.v}</div>
+                      <div key={f.k} style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                        <div style={{ ...label, color: "#9CA3AF", fontSize: 9 }}>{f.k}</div>
+                        <div style={{ fontSize: 13, color: "#17211C", lineHeight: 1.45 }}>{f.v}</div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Alternative nudge */}
-                <a href="#vs" style={{ display: "block", borderTop: "1px solid #E4E8E5", padding: "16px 18px", textDecoration: "none", background: "#FBFCFB" }}>
+                {/* Budget nudge */}
+                <a href="#vs" style={{ display: "block", border: "1px solid #CFE6DB", borderRadius: 16, padding: "16px 18px", textDecoration: "none", background: "linear-gradient(135deg,#F4FAF7,#EAF5EF)" }}>
                   <div style={{ ...label, color: "#0F7A5A", marginBottom: 6 }}>On a budget?</div>
-                  <div style={{ fontSize: 13.5, color: "#17211C", fontWeight: 600, lineHeight: 1.45 }}>See 3 cheaper greens that get close for a third of the price →</div>
+                  <div style={{ fontSize: 13.5, color: "#17211C", fontWeight: 600, lineHeight: 1.45 }}>See 3 cheaper greens that get close for a third of the price <span style={{ color: "#0F7A5A" }}>→</span></div>
                 </a>
+
               </div>
             </aside>
 
