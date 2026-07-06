@@ -165,6 +165,15 @@ export const allArticles: ArticleEntry[] = [
   
   // ── Review articles ──────────────────────────────────────
   {
+    slug: "ag1", type: "review" as ArticleType,
+    href: "/reviews/ag1",
+    title: "AG1 Review (2026): Is Athletic Greens Worth It?",
+    category: "REVIEWS", tags: ["Nutrition", "Reviews"],
+    mins: 12, evidence: "Moderate evidence",
+    image: "/illustrations/fallback-reviews.png",
+    date: "2026-07-06", featured: true,
+  },
+  {
     slug: "fairlife-protein-shake", type: "review" as ArticleType,
     href: "/reviews/fairlife-protein-shake",
     title: "Fairlife Protein Shake Review (2026): 30g, 150 Cal",
