@@ -1988,6 +1988,139 @@ section[id]:not(.rv-section), details[id] { scroll-margin-top: 84px; }
 }
 
 /* ══════════════════════════════════════════════════════════════════
+   HOMEPAGE HERO — EDITORIAL "LIGHT THROUGH BLINDS" STORY CARD
+   Layered CSS: warm radial glow, multiply slats, screen highlights,
+   vignette and grain — a self-contained decorative panel, no image.
+   ══════════════════════════════════════════════════════════════════ */
+.hero-flora {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  text-decoration: none;
+  isolation: isolate; /* contain the blend modes to this card */
+  background: linear-gradient(180deg, #1A1310 0%, #0B0807 100%);
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.7);
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo);
+}
+.hero-flora::before { /* warm luminous core */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(64% 68% at 50% 44%,
+    rgba(248, 220, 164, 0.95) 0%,
+    rgba(219, 138, 58, 0.74) 24%,
+    rgba(150, 80, 32, 0.42) 46%,
+    rgba(60, 34, 20, 0.18) 66%,
+    transparent 82%);
+}
+.hero-flora-blinds { /* dark vertical slats darken the glow (light through blinds) */
+  position: absolute;
+  inset: -12%;
+  z-index: 1;
+  background: repeating-linear-gradient(90deg,
+    rgba(8, 5, 3, 0.60) 0px, rgba(8, 5, 3, 0.60) 2px,
+    rgba(8, 5, 3, 0) 2px, rgba(8, 5, 3, 0) 9px);
+  mix-blend-mode: multiply;
+  filter: blur(1.3px);
+}
+.hero-flora-streaks { /* bright light peeking between the slats */
+  position: absolute;
+  inset: -12%;
+  z-index: 2;
+  background: repeating-linear-gradient(90deg,
+    rgba(255, 234, 199, 0.16) 0px, rgba(255, 234, 199, 0.16) 1px,
+    rgba(255, 234, 199, 0) 1px, rgba(255, 234, 199, 0) 11px);
+  mix-blend-mode: screen;
+  filter: blur(0.5px);
+}
+.hero-flora-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(ellipse 80% 84% at 50% 45%,
+    transparent 38%, rgba(9, 6, 4, 0.5) 76%, rgba(6, 4, 3, 0.86) 100%);
+}
+.hero-flora-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-flora-content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px 76px;
+  text-align: center;
+}
+.hero-flora-mark { display: block; margin-bottom: 16px; opacity: 0.96; }
+.hero-flora-word {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(38px, 4.4vw, 52px);
+  letter-spacing: 0.01em;
+  color: #F8F2E9;
+  line-height: 1;
+}
+.hero-flora-sub {
+  font-family: var(--font-hanken), sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(248, 242, 233, 0.6);
+  margin-top: 14px;
+  padding-left: 0.34em; /* optically balance the tracking */
+}
+.hero-flora-link {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-hanken), sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #F8F2E9;
+}
+.hero-flora-link span {
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-flora:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 42px 84px -30px rgba(0, 0, 0, 0.78);
+  }
+  .hero-flora:hover .hero-flora-link span { transform: translateX(4px); }
+}
+.hero-flora:focus-visible {
+  outline: 3px solid #E8A34E;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-flora,
+  .hero-flora-link span { transition: none; }
+  .hero-flora:hover { transform: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
    RESPONSIVE
    ══════════════════════════════════════════════════════════════════ */
 
@@ -2019,7 +2152,7 @@ section[id]:not(.rv-section), details[id] { scroll-margin-top: 84px; }
     gap: 32px !important;
   }
   .hp-hero-copy { max-width: 100% !important; }
-  .hp-hero-image { aspect-ratio: 4 / 3 !important; border-radius: 20px !important; }
+  .hero-flora { aspect-ratio: 4 / 3 !important; border-radius: 20px !important; }
 
   /* Stats strip: 2×2 grid */
   .hp-stats-strip { grid-template-columns: repeat(2, 1fr) !important; }
