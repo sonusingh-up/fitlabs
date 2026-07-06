@@ -2121,6 +2121,23 @@ section[id]:not(.rv-section), details[id] { scroll-margin-top: 84px; }
 }
 
 /* ══════════════════════════════════════════════════════════════════
+   HOMEPAGE HERO — imported featured-review carousel (design export)
+   ══════════════════════════════════════════════════════════════════ */
+.homehero-fit { position: relative; width: 100%; overflow: hidden; }
+@keyframes flHero_floatA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes flHero_floatB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes flHero_floatC { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes flHero_pulse { 0% { transform: scale(1); opacity: .9; } 70% { transform: scale(2.6); opacity: 0; } 100% { opacity: 0; } }
+.flpanel { transition: opacity .6s ease, transform .6s cubic-bezier(.22,.61,.36,1); }
+.flpanel[data-state="next"] { opacity: 0; transform: translateX(60px) scale(.98); pointer-events: none; }
+.flpanel[data-state="prev"] { opacity: 0; transform: translateX(-60px) scale(.98); pointer-events: none; }
+.flpanel[data-state="active"] { opacity: 1; transform: none; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .flpanel { transition: none; }
+  .homehero-fit [style*="flHero_"] { animation: none !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
    RESPONSIVE
    ══════════════════════════════════════════════════════════════════ */
 

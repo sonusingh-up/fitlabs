@@ -13,6 +13,7 @@ import NewsletterForm from "@/components/ui/NewsletterForm";
 import RecommendedReads from "@/components/ui/RecommendedReads";
 import { Reveal, Stagger, StaggerItem, StaggerLink } from "@/components/ui/Reveal";
 import CountUp from "@/components/ui/CountUp";
+import HomeHero from "@/components/ui/HomeHero";
 
 // ─────────────────────────────────────────────────────────────────
 // AUTO-REVALIDATION (TIME-BASED)
@@ -179,67 +180,8 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* -- HERO -- */}
-      <section className="hp-hero-grid" style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 24px 72px", display: "grid", gridTemplateColumns: "1.05fr 0.95fr", gap: 56, alignItems: "center" }}>
-
-        {/* Left -- brand statement + CTAs */}
-        <div className="hp-hero-copy" style={{ maxWidth: 560 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 18 }}>
-            <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#0F7A5A" }}>Evidence-led</span>
-            <span style={{ width: 4, height: 4, borderRadius: "50%", background: "#CFD6D1" }} />
-            <span style={{ fontFamily: "var(--font-hanken), sans-serif", fontSize: 12.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#0F7A5A" }}>No sponsors</span>
-          </div>
-
-          <h1 style={{ fontFamily: "var(--font-newsreader), Georgia, serif", fontSize: "clamp(34px,4.8vw,54px)", fontWeight: 500, letterSpacing: "-.025em", lineHeight: 1.04, margin: "0 0 20px", textWrap: "balance" as React.CSSProperties["textWrap"] }}>
-            Smarter supplement decisions, <em style={{ fontStyle: "italic", fontWeight: 400, color: "#3F4B43" }}>backed by the research.</em>
-          </h1>
-
-          <p style={{ fontSize: "clamp(16px,2.2vw,19px)", lineHeight: 1.6, color: "#586259", margin: "0 0 28px", maxWidth: 500 }}>
-            Every product is scored on the Fitlab Scoring Protocol &mdash; formula quality, label transparency, third-party testing, and value. Independent, evidence-led, and never for sale.
-          </p>
-
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", marginBottom: 28 }}>
-            <Link href="/reviews" className="btn-primary" style={{ fontSize: 15 }}>Browse reviews</Link>
-            <Link href="/goals" className="tool-card-link" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 22px", border: "1px solid #D7DDD9", borderRadius: 10, color: "#17211C", fontWeight: 700, fontSize: 15, textDecoration: "none", background: "#FFFFFF" }}>
-              Browse by goal &rarr;
-            </Link>
-          </div>
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 20px" }}>
-            {["Independently scored", "No sponsored verdicts", "Every claim cited"].map((t) => (
-              <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13.5, color: "#3F4B43", fontWeight: 500 }}>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0F7A5A" strokeWidth="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Right -- editorial story card: warm light through vertical striations */}
-        <div className="hp-hero-visual">
-          <Link href="/methodology" className="hero-flora" aria-label="See how we score — the Fitlab Scoring Protocol">
-            <span className="hero-flora-blinds" aria-hidden="true" />
-            <span className="hero-flora-streaks" aria-hidden="true" />
-            <span className="hero-flora-vignette" aria-hidden="true" />
-            <span className="hero-flora-grain" aria-hidden="true" />
-            <span className="hero-flora-content">
-              <span className="hero-flora-mark" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 32 32" fill="#F8F2E9">
-                  <ellipse cx="16" cy="9.2" rx="4.1" ry="6.3" />
-                  <ellipse cx="16" cy="22.8" rx="4.1" ry="6.3" />
-                  <ellipse cx="9.2" cy="16" rx="6.3" ry="4.1" />
-                  <ellipse cx="22.8" cy="16" rx="6.3" ry="4.1" />
-                </svg>
-              </span>
-              <span className="hero-flora-word">Fitlab</span>
-              <span className="hero-flora-sub">Scoring Protocol</span>
-            </span>
-            <span className="hero-flora-link">
-              See how we score <span aria-hidden="true">→</span>
-            </span>
-          </Link>
-        </div>
-      </section>
+      {/* -- HERO -- imported featured-review carousel (design export) */}
+      <HomeHero />
 
       {/* ── SITE STATS STRIP ── */}
       <section style={{ borderTop: "1px solid #E4E8E5", borderBottom: "1px solid #E4E8E5", background: "#FBFCFB" }}>
