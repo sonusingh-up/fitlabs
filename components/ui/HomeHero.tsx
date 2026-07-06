@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { heroStageMarkup } from "./heroStageMarkup";
 
@@ -12,15 +13,99 @@ const REVIEW_URLS = [
 ];
 const AUTO_MS = 6000;
 
+// Data for the purpose-built mobile hero (mirrors the 3 desktop slides).
+type Slide = {
+  category: string;
+  headline: string;
+  headlineEm: string;
+  desc: string;
+  image: string;
+  alt: string;
+  fsp: string;
+  badge: string;
+  pillars: { name: string; score: string; note: string }[];
+  tags: string[];
+  trust: string[];
+  reviewUrl: string;
+};
+const SLIDES: Slide[] = [
+  {
+    category: "Gut Health",
+    headline: "Every strain,",
+    headlineEm: "counted & scored.",
+    desc: "Seed DS-01 Daily Synbiotic, dissected on formula, transparency, testing & value.",
+    image: "/hero/seed-product.webp",
+    alt: "Seed DS-01 Daily Synbiotic",
+    fsp: "9.2",
+    badge: "Editor’s Choice",
+    pillars: [
+      { name: "Formula", score: "9.4", note: "24 strains, AFU-verified" },
+      { name: "Transparency", score: "9.0", note: "Full label disclosure" },
+      { name: "Testing", score: "9.3", note: "Third-party verified" },
+    ],
+    tags: ["Gut + digestion", "Reduces bloating"],
+    trust: ["Third-party tested", "Every claim cited"],
+    reviewUrl: "/reviews/seed-ds-01",
+  },
+  {
+    category: "Protein",
+    headline: "Every scoop,",
+    headlineEm: "measured by the gram.",
+    desc: "Dymatize ISO100, dissected on protein purity, amino profile, mixability & value.",
+    image: "/hero/dymatize-product.webp",
+    alt: "Dymatize ISO100",
+    fsp: "9.0",
+    badge: "Top Isolate",
+    pillars: [
+      { name: "Formula", score: "9.2", note: "25g hydrolyzed isolate" },
+      { name: "Purity", score: "9.4", note: "Zero amino spiking" },
+      { name: "Value", score: "8.6", note: "Cost-per-25g leader" },
+    ],
+    tags: ["Muscle recovery", "Low lactose"],
+    trust: ["Informed-Sport certified", "Every claim cited"],
+    reviewUrl: "/reviews/dymatize-iso100-review-2026",
+  },
+  {
+    category: "Pre-Workout",
+    headline: "Every dose,",
+    headlineEm: "printed on the label.",
+    desc: "Transparent Labs BULK, dissected on dosing, stimulants, transparency & value.",
+    image: "/hero/tl-product.webp",
+    alt: "Transparent Labs BULK",
+    fsp: "9.1",
+    badge: "Best Transparency",
+    pillars: [
+      { name: "Formula", score: "9.3", note: "Clinically dosed actives" },
+      { name: "Transparency", score: "9.6", note: "Zero proprietary blends" },
+      { name: "Testing", score: "9.0", note: "Batch-tested lots" },
+    ],
+    tags: ["Energy + focus", "Pump support"],
+    trust: ["Zero proprietary blends", "Every claim cited"],
+    reviewUrl: "/reviews/transparent-labs-bulk-black-review",
+  },
+];
+
 /**
  * Featured-review hero imported from the FitLabs_Hero design export.
- * The exact export markup is injected (so the annotated scorecard layout and
- * connector lines stay pixel-faithful); this component re-attaches the
- * behaviour the design tool's runtime provided: a 3-slide auto-rotating
- * carousel, animated stat counters, hover states, per-slide CTA links, and
- * a scale-to-fit for viewports narrower than the 1280px design.
+ *
+ * Desktop (≥768px): the exact export markup is injected so the annotated
+ * scorecard layout and connector lines stay pixel-faithful; this component
+ * re-attaches the design tool's behaviour (auto-rotate, prev/next, dots,
+ * counters, hover, per-slide CTA links) and scales the 1280px design to fit.
+ *
+ * Mobile (<768px): a purpose-built, full-size stacked layout driven by the
+ * same slide data — no shrinking the desktop design down to unreadable text.
  */
 export default function HomeHero() {
+  return (
+    <>
+      <DesktopHero />
+      <MobileHero />
+    </>
+  );
+}
+
+function DesktopHero() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
@@ -40,9 +125,11 @@ export default function HomeHero() {
     let active = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    // ── Scale-to-fit: full-bleed at ≥1280, else scale the 1280 design down ──
+    // ── Scale-to-fit: full-bleed at ≥1280, else scale the 1280 design down.
+    // Skips when hidden (mobile breakpoint) so we don't compute scale 0.
     const fit = () => {
       const cw = wrap.clientWidth;
+      if (!cw) return;
       if (cw >= 1280) {
         stage.style.width = cw + "px";
         stage.style.transform = "none";
@@ -59,7 +146,6 @@ export default function HomeHero() {
     const ro = new ResizeObserver(fit);
     ro.observe(wrap);
 
-    // ── Animated stat counters for the active slide ──
     const animateCounts = (panel: HTMLElement) => {
       panel.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
         const target = parseFloat(el.getAttribute("data-count") || "0");
@@ -109,7 +195,6 @@ export default function HomeHero() {
       if (!reduce) timer = setTimeout(() => setActive(active + 1), AUTO_MS);
     };
 
-    // ── Controls ──
     const onPrev = () => setActive(active - 1);
     const onNext = () => setActive(active + 1);
     prev?.addEventListener("click", onPrev);
@@ -129,7 +214,6 @@ export default function HomeHero() {
       d.setAttribute("aria-label", `Show featured review ${i + 1}`);
     });
 
-    // ── Per-slide CTA links ──
     panels.forEach((panel, i) => {
       panel.querySelectorAll<HTMLElement>("span,div").forEach((el) => {
         if (el.children.length) return;
@@ -146,10 +230,9 @@ export default function HomeHero() {
       });
     });
 
-    // ── Hover states (design tool used a non-standard `style-hover` attr) ──
-    const hoverEls = Array.from(wrap.querySelectorAll<HTMLElement>("[style-hover]"));
+    // Hover states (design tool used a non-standard `style-hover` attr).
     const hoverCleanups: Array<() => void> = [];
-    hoverEls.forEach((el) => {
+    Array.from(wrap.querySelectorAll<HTMLElement>("[style-hover]")).forEach((el) => {
       const hover = el.getAttribute("style-hover") || "";
       const base = el.style.cssText;
       if (!/transition/.test(base)) {
@@ -184,5 +267,87 @@ export default function HomeHero() {
       aria-label="Featured supplement reviews"
       dangerouslySetInnerHTML={{ __html: heroStageMarkup }}
     />
+  );
+}
+
+function MobileHero() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setActive((a) => (a + 1) % SLIDES.length), AUTO_MS);
+    return () => clearInterval(t);
+  }, []);
+
+  const s = SLIDES[active];
+
+  return (
+    <section className="homehero-mobile" aria-label="Featured supplement reviews">
+      <div className="hhm-inner">
+        <div className="hhm-eyebrow">
+          <span>Fitlab Selects</span>
+          <span className="hhm-eyebrow-dot" />
+          <span>{s.category}</span>
+        </div>
+
+        <div key={active} className="hhm-body">
+          <h1 className="hhm-title">
+            {s.headline} <em>{s.headlineEm}</em>
+          </h1>
+
+          <div className="hhm-stage">
+            <img className="hhm-img" src={s.image} alt={s.alt} loading="eager" />
+            <div className="hhm-fsp">
+              <span className="hhm-fsp-score">{s.fsp}</span>
+              <span className="hhm-fsp-meta">
+                <b>FSP Score</b>
+                {s.badge}
+              </span>
+            </div>
+          </div>
+
+          <div className="hhm-pillars">
+            {s.pillars.map((p) => (
+              <div className="hhm-pillar" key={p.name}>
+                <span className="hhm-pillar-h">{p.name} · {p.score}</span>
+                <span className="hhm-pillar-n">{p.note}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="hhm-tags">
+            {s.tags.map((t) => (
+              <span className="hhm-tag" key={t}>{t}</span>
+            ))}
+          </div>
+        </div>
+
+        <div className="hhm-ctas">
+          <Link href={s.reviewUrl} className="btn-primary hhm-cta">Read the full review →</Link>
+          <Link href="/methodology" className="hhm-secondary">How we score</Link>
+        </div>
+
+        <div className="hhm-foot">
+          <div className="hhm-trust">
+            {s.trust.map((t) => (
+              <span className="hhm-trust-item" key={t}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F7A5A" strokeWidth="2.8" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                {t}
+              </span>
+            ))}
+          </div>
+          <div className="hhm-dots">
+            {SLIDES.map((_, i) => (
+              <button
+                key={i}
+                aria-label={`Show featured review ${i + 1}`}
+                className={"hhm-mdot" + (i === active ? " is-active" : "")}
+                onClick={() => setActive(i)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
