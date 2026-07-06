@@ -2,9 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { PortableText } from "@portabletext/react";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
 
 export const revalidate = 3600;
+
+// Render inline links inside the Portable Text body. Internal paths use the
+// Next.js Link (client nav); external URLs open in a new tab with safe rel.
+const bodyLinkStyle = { color: "#0F7A5A", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px" } as const;
+const ptComponents: PortableTextComponents = {
+  marks: {
+    link: ({ value, children }) => {
+      const href: string = (value?.href as string) || "";
+      if (/^https?:\/\//.test(href)) {
+        return <a href={href} target="_blank" rel="noopener noreferrer" style={bodyLinkStyle}>{children}</a>;
+      }
+      return <Link href={href || "#"} style={bodyLinkStyle}>{children}</Link>;
+    },
+  },
+};
 
 import EvidenceBadge from "@/components/ui/EvidenceBadge";
 import TableOfContents from "@/components/ui/TableOfContents";
@@ -209,7 +224,7 @@ export default async function BlogPage({ params }: { params: Promise<{ slug: str
               {/* Portable Text body */}
               {post.body && post.body.length > 0 && (
                 <section style={{ marginBottom: 48 }} className="ingredient-article">
-                  <PortableText value={post.body} />
+                  <PortableText value={post.body} components={ptComponents} />
                 </section>
               )}
 

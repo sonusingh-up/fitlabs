@@ -48,6 +48,18 @@ const tools: ToolCard[] = [
     status: "live",
   },
   {
+    title: "Hydration & Electrolytes",
+    description: "Daily water + session sodium",
+    href: "/tools/free/hydration-calculator",
+    status: "live",
+  },
+  {
+    title: "Rucking Calories",
+    description: "Pandolf load-carriage burn",
+    href: "/tools/free/rucking-calculator",
+    status: "live",
+  },
+  {
     title: "TDEE Calculator",
     description: "Total daily energy burn",
     href: "#",
@@ -62,12 +74,6 @@ const tools: ToolCard[] = [
   {
     title: "Body Fat %",
     description: "Navy method estimate",
-    href: "#",
-    status: "soon",
-  },
-  {
-    title: "Water Intake",
-    description: "Daily hydration target",
     href: "#",
     status: "soon",
   },
