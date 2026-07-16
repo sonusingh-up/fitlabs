@@ -6,7 +6,7 @@
 // slugify (via toCategorySlug) to one of these slugs, or its breadcrumb falls
 // back to /reviews.
 //
-// Keep the slug list in sync with CATEGORY_SLUGS in next-sitemap.config.js.
+// app/sitemap.ts imports this list directly — no separate copy to keep in sync.
 
 export interface SupplementCategory {
   slug: string;
