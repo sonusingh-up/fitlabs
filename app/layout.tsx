@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import CookieConsent from "@/components/ui/CookieConsent";
+import ForSaleBanner from "@/components/ui/ForSaleBanner";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -237,6 +238,7 @@ export default function RootLayout({
         }}
       >
         <a href="#main-content" className="skip-link">Skip to main content</a>
+        <ForSaleBanner />
         <Header />
         {/* Emil Kowalski: activate .animate-fade-up scroll entrances site-wide */}
         <ScrollReveal />
