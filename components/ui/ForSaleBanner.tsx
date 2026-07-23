@@ -3,23 +3,31 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
+// Changed key name — resets any previous dismissals
+const STORAGE_KEY = "fitlab-sale-banner-v2";
+
 export default function ForSaleBanner() {
-  const [visible, setVisible] = useState(false);
+  // Starts visible — hides only if previously dismissed
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const dismissed = localStorage.getItem("for-sale-banner-dismissed");
-    if (!dismissed) setVisible(true);
+    if (localStorage.getItem(STORAGE_KEY)) {
+      setHidden(true);
+    }
   }, []);
 
   const dismiss = () => {
-    localStorage.setItem("for-sale-banner-dismissed", "1");
-    setVisible(false);
+    localStorage.setItem(STORAGE_KEY, "1");
+    setHidden(false);
+    // Force hide via class instead of unmounting to avoid flicker
+    const el = document.getElementById("for-sale-banner");
+    if (el) el.style.display = "none";
   };
 
-  if (!visible) return null;
+  if (hidden) return null;
 
   return (
-    <div className="relative z-50 bg-amber-500 text-white">
+    <div id="for-sale-banner" className="relative z-50 bg-amber-500 text-white">
       <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 flex-1 min-w-0">
           {/* Pulsing dot */}
@@ -27,7 +35,6 @@ export default function ForSaleBanner() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
           </span>
-
           <p className="text-sm font-semibold truncate">
             🏷️ FitLabReviews.com is for sale — Asking{" "}
             <span className="underline underline-offset-2">$7,500</span>
