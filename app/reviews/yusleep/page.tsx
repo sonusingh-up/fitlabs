@@ -267,6 +267,30 @@ const faqSchema = {
         text: "The guarantee is stated clearly on their website: 60 days, no questions asked. We cannot independently verify their return process since this review is based on website analysis. A 60-day window is generous and is one of the few positives here. If you try it and it doesn't work, you should be able to get your money back — but keep your order confirmation and email correspondence.",
       },
     },
+    {
+      "@type": "Question",
+      name: "What ingredients are in YuSleep?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "YuSleep contains 10 ingredients per serving: melatonin (0.9 mg, disclosed), L-theanine, magnesium glycinate, apigenin, 5-HTP, lemon balm extract, GABA, red tart cherry extract, and vitamins B6 and B2 (amounts undisclosed). Each ingredient has published research behind it individually — see our Ingredient Breakdown and Research References sections below for the specific studies. The gap is that only melatonin's amount is confirmed; the other nine are a proprietary-style blend with no per-ingredient mg disclosed.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the strongest natural sleeping pill?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "There isn't a single 'strongest' natural sleep aid — and more melatonin doesn't mean a stronger effect. Brzezinski et al.'s meta-analysis found 0.3–1 mg melatonin produces the same sleep-onset benefit as 3–10 mg doses, without next-day grogginess. This is actually where YuSleep gets it right: its 0.9 mg dose is in the correct research-aligned range, unlike most competitors that overdose to 5–10 mg. The strongest natural stacks combine correctly-dosed melatonin with synergistic ingredients like magnesium glycinate or L-theanine — not any single mega-dosed compound. See our full guide on how to sleep better at night for the complete picture.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do any sleep supplements actually work?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Some do, modestly. Melatonin has strong evidence for reducing sleep-onset time at physiological doses. Magnesium glycinate has moderate evidence for reducing sleep latency. L-theanine and GABA have evidence for reducing pre-sleep anxiety rather than sedating directly. None of them replace sleep hygiene fundamentals — a fixed wake time, a cool dark room, and cutting evening caffeine and alcohol still outperform any supplement on its own. A well-formulated supplement like YuSleep's ingredient list can be a reasonable add-on once those basics are already in place.",
+      },
+    },
   ],
 };
 
@@ -470,6 +494,16 @@ export default function YuSleepReview() {
               <span style={{ padding: "3px 8px", backgroundColor: "#F2F8F4", border: "1px solid #E4E8E5", borderRadius: 4, fontSize: 10, color: "#3F4B43", fontFamily: "var(--font-jetbrains), monospace" }}>Editorial Review</span>
             </div>
           </div>
+        </div>
+
+        {/* Related guide callout */}
+        <div style={{ maxWidth: 1280, margin: "12px auto 0", padding: "0 24px" }}>
+          <Link href="/blog/how-to-sleep-better-at-night" style={{ textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "13px 18px", backgroundColor: "#F2F8F4", border: "1px solid #E4E8E5", borderRadius: 10, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 13, color: "#17211C", fontFamily: "var(--font-hanken), sans-serif" }}>
+              <strong>Before you buy anything:</strong> our complete guide to sleeping better at night covers what actually works first — hygiene, tracking, and when a supplement is worth it.
+            </span>
+            <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 11, color: "#0F7A5A", fontWeight: 700, whiteSpace: "nowrap" }}>Read the guide →</span>
+          </Link>
         </div>
 
         {/* Affiliate disclosure */}
@@ -1122,8 +1156,11 @@ export default function YuSleepReview() {
                   <p style={{ fontSize: 14, color: "rgba(242,235,217,0.7)", lineHeight: 1.8, marginBottom: 20 }}>
                     But "could be" is not a standard that justifies $2.30/serving. The decision to withhold supplement facts, use undefined marketing terminology ("nano-enhanced"), and make no third-party testing available means that buyers have no way to verify what they're actually purchasing. That's not a minor oversight — it's a fundamental failure of consumer transparency.
                   </p>
+                  <p style={{ fontSize: 14, color: "rgba(242,235,217,0.7)", lineHeight: 1.8, marginBottom: 20 }}>
+                    If YuSleep published a full supplement facts panel and secured a third-party certification, this review would look significantly different — the melatonin dose alone is more correctly calibrated than most of the category. Until then, weigh the transparency gap against the price. If dose disclosure is the deciding factor for you, see <Link href="/reviews/performance-lab-sleep" style={{ color: "#9B7FD0", textDecoration: "none" }}>Performance Lab Sleep</Link> or <Link href="/reviews/nested-naturals-luna" style={{ color: "#9B7FD0", textDecoration: "none" }}>Nested Naturals Luna</Link>, both of which disclose every dose.
+                  </p>
                   <p style={{ fontSize: 14, color: "rgba(242,235,217,0.7)", lineHeight: 1.8, marginBottom: 28 }}>
-                    If YuSleep published a full supplement facts panel and secured a third-party certification, this review would look significantly different. Until then, we recommend choosing a fully transparent alternative. See <Link href="/reviews/transparent-labs-creatine-hmb" style={{ color: "#9B7FD0", textDecoration: "none" }}>our reviews →</Link> for products that do both.
+                    Not sure a supplement is even the right first move? Our <Link href="/blog/how-to-sleep-better-at-night" style={{ color: "#9B7FD0", textDecoration: "none" }}>complete guide to sleeping better at night</Link> covers the sleep-hygiene changes that outperform any supplement on their own — worth reading before you buy anything.
                   </p>
                   <a href="https://maxwebpromo.com/11204/3795/3/" target="_blank" rel="nofollow noopener noreferrer"
                     style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 28px", backgroundColor: "#6B4FA0", color: "#FFFFFF", fontSize: 14, fontWeight: 700, borderRadius: 8, textDecoration: "none", fontFamily: "var(--font-hanken), sans-serif" }}>
